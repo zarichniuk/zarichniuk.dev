@@ -2,7 +2,7 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** discovery finished. Next: content drafts (step 3).
+**Status:** bio and experience texts are approved and the Stitch brief is written. Next: design (step 4) and skeleton (step 5).
 
 _Last updated: 2026-12-28_
 
@@ -132,11 +132,21 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 
 1. **Discovery:** finish the grill-me interview and record the answers here.
 2. **Repository:** `git init`, `.gitignore`, create the GitHub repo under the personal account, first push.
-3. **Content:** write the bio and experience in English, then Ukrainian. Mykola supplies the stories for the first posts.
+3. **Content:** write the bio and experience in English, then Ukrainian. Done.
 4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`.
 5. **Skeleton:** browser support policy in `CLAUDE.md`, Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. This doesn't depend on the design and can run alongside steps 3 and 4.
 6. **Build:** implement the pages from the design, then `legacy.css`. Mykola checks old browsers.
-7. **Launch:** accessibility, performance and translation review, then connect the domain.
+7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.
+8. **Launch:** accessibility, performance and translation review, then connect the domain.
+
+### Starting the skeleton
+
+- Work on a new branch, `skeleton`, and merge through a pull request.
+- Install only the packages listed in section 5. Anything else needs Mykola's confirmation first.
+- Use the approved texts from `drafts/bio-and-experience.md`. The `drafts/` folder is ignored by git and exists only on Mykola's computer. It also holds the Stitch brief and the interview questions.
+- Build every page in both languages with plain styling. The design comes later from `DESIGN.md`.
+- Use the Modern Web Guidance skill for HTML, CSS and browser scripts.
+- Show the result locally first. Connecting Cloudflare needs Mykola to sign in.
 
 ## 7. Open questions
 
@@ -154,3 +164,4 @@ None block the start.
 | 2026-12-28 | Round 3 settled: name, blog, two-level experience, normalize.css, IE 11 support, package list, bundle review |
 | 2026-12-28 | Round 4 settled: modern site with separate legacy files, manual old browser checks, three detailed jobs on the home page |
 | 2026-12-28 | Plan approved. RSS dropped, accessibility target raised to AAA |
+| 2026-12-28 | Bio and experience texts approved. The first post is written after the basic site is ready, before launch |
