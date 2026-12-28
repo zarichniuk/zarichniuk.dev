@@ -29,7 +29,7 @@ _Last updated: 2026-12-28_
 | Design handoff | `DESIGN.md` plus mobile and desktop screens for home, experience timeline, blog list and single post |
 | Voice | First person, plain and friendly. Technology names stay in English. Claude drafts both languages, Mykola approves the Ukrainian line by line |
 | Photo | One portrait on the home page, supplied by Mykola |
-| Look | Calm and text-focused. Light and dark themes follow the system, with a manual switch |
+| Look | Calm and text-focused. Light and dark themes follow the system, with a manual 2-state switch stored in `sessionStorage` |
 | Styling | Own CSS on top of `normalize.css`. No Tailwind or similar |
 | Browsers | A modern site built with current web platform features, following the Modern Web Guidance skill, plus separate CSS and scripts for outdated browsers, including Internet Explorer 11 |
 | Old browser testing | Not automated. Mykola checks old browsers himself |
@@ -100,18 +100,18 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 ## 5. Approach
 
 - **Pages:** home (bio, short experience, latest posts, contacts), experience timeline, blog list, single post, 404. Each exists in both languages.
-- **Language switcher:** opens the same page in the other language, or the blog list when a post has no translation.
+- **Language switcher:** single link showing only the alternate language (`Українська` / `English`); opens the same page in the other language, or the blog list when a post has no translation.
 - **Domain:** `www.zarichniuk.dev` redirects to `zarichniuk.dev`.
 - **Content storage:** Markdown in Astro content collections with typed schemas, one file per language. No CMS or database.
 - **Rendering:** fully static, with almost no client-side JavaScript.
 - **SEO:** `hreflang` links, sitemap, social preview images, `Person` structured data.
-- **Accessibility:** AAA shapes the design, so it goes into the Stitch brief: text contrast of at least 7:1 (4.5:1 for large text) in both themes, targets of at least 44×44 px, clear focus outlines, lines of up to 80 characters, and link text that makes sense on its own. Automated tests cover only part of AAA, so each page also gets a manual review.
+- **Accessibility:** AAA shapes the design, so it goes into the Stitch brief: text contrast of at least 7:1 (4.5:1 for large text) in both themes, targets of at least 44×44 px, focus-visible skip link and thick focus outlines (≥3 px with offset), lines of up to 80 characters, reflow down to 320 px minimum width without horizontal page scroll, no decorative animations, and link text that makes sense on its own. Automated tests cover only part of AAA, so each page also gets a manual review.
 - **Quality:** Lighthouse 95+, and a check that fails the build when a required translation is missing (posts are exempt).
-- **Modern CSS:** all of it, `normalize.css` included, sits in CSS cascade layers (`@layer`), with design tokens from `DESIGN.md` as custom properties and Astro scoped styles per component. Browsers without `@layer` skip it completely, so half-supported modern styles never break a page.
+- **Modern CSS:** all of it, `normalize.css` included, sits in CSS cascade layers (`@layer`), with design tokens from `DESIGN.md` as custom properties and Astro scoped styles per component. Single centered reading column (~720–760 px max width, 320 px min width). Browsers without `@layer` skip it completely, so half-supported modern styles never break a page.
 - **Outdated browsers:** a tiny script in the page head checks for `@layer` support. Where it is missing, it loads `legacy.css` (`normalize.css` plus a simple light-theme layout) and, only if needed, `legacy.js`. Modern browsers never download these files. The HTML is the same for everyone, and images have a JPEG or PNG fallback.
-- **Without JavaScript:** all text, images, links and the language switcher still work. The theme switch appears only where its script runs.
+- **Without JavaScript:** all text, images, links, the visible two-row mobile header and the language switcher still work. The 2-state theme switch appears only where its script runs, storing manual overrides in `sessionStorage`.
 - **Bundle review:** a small script of our own fails CI when the built site contains code from a package that isn't on the approved list. The current list for the bundle is `normalize.css` only.
-- **Fonts:** self-hosted through Astro's built-in fonts API, no package. Any typeface chosen in Stitch must support Ukrainian Cyrillic, including ґ, є, і and ї.
+- **Fonts:** self-hosted through Astro's built-in fonts API, no package. One self-hosted family (chosen visually in Stitch) for headings, body and UI, paired with the system monospace stack for code; must support Ukrainian Cyrillic, including ґ, є, і and ї.
 
 ### Confirmed packages
 
@@ -153,7 +153,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 
 None block the start.
 
-**Needed from Mykola, not blocking the start:** two or three sites he likes (for the Stitch brief), the portrait, and `mykola@zarichniuk.dev` added to the GitHub account.
+**Needed from Mykola, not blocking the start:** the portrait (a neutral placeholder is used until then), and `mykola@zarichniuk.dev` added to the GitHub account.
 
 ## 8. Decision log
 
@@ -167,3 +167,4 @@ None block the start.
 | 2026-12-28 | Plan approved. RSS dropped, accessibility target raised to AAA |
 | 2026-12-28 | Bio and experience texts approved. The first post is written after the basic site is ready, before launch |
 | 2026-12-28 | The project is worked on with both Claude Code and Antigravity. Shared rules live in `AGENTS.md`, shared skills in `.agents/skills/` |
+| 2026-12-28 | Stitch brief refined via grill-me: dropped external reference sites; left palette and typeface open for Stitch variants (one self-hosted font + system monospace); locked single centered column (`320 px` min width), visible two-row mobile header, alternate-only language switch, 2-state theme toggle in `sessionStorage`, neutral portrait placeholder, typographic timeline, and minimal zero-JS blog rules |
