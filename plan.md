@@ -1,0 +1,156 @@
+# zarichniuk.dev: plan
+
+Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
+
+**Status:** discovery finished. Next: content drafts (step 3).
+
+_Last updated: 2026-12-28_
+
+## 1. Decided
+
+| Topic | Decision |
+| --- | --- |
+| Goal | Professional profile first: experience leads, the blog adds personality |
+| Name | "Mykola Zarichniuk" in English and as the git author, "Микола Зарічнюк" in Ukrainian |
+| Content | Short bio, work experience, blog |
+| Experience | The home page shows the three latest jobs with role and duties, then a "Prior experience" / "Попередній досвід" link to a timeline page covering every job |
+| Blog | At `/blog/`. The article about Mykola's path is the first post and is linked from the bio. Other stories are separate posts |
+| Work details | Each job shows the position and a general description of duties and responsibilities. No client names or employer metrics. The Blue Yonder data grid story becomes a technical blog post later |
+| CV | No download. Available on request by email |
+| Public contacts | `mykola@zarichniuk.dev`, LinkedIn, GitHub. No phone number |
+| Languages | English and Ukrainian. Bio, experience and interface always exist in both |
+| Posts and languages | A post may be published in one language and translated later. Until then it is labelled with its language |
+| URLs | English at `/`, Ukrainian at `/uk/`, visible switcher, no automatic redirect |
+| Stack | Astro + TypeScript |
+| Hosting | Cloudflare |
+| Domain | `zarichniuk.dev`, bought through Cloudflare, DNS in the same account |
+| Repository | Public GitHub repo `zarichniuk.dev` under the personal account `zarichniuk`. CV PDF and drafts stay out of it |
+| Design | Mykola designs in Google Stitch from a written brief, based on real text in both languages |
+| Design handoff | `DESIGN.md` plus mobile and desktop screens for home, experience timeline, blog list and single post |
+| Voice | First person, plain and friendly. Technology names stay in English. Claude drafts both languages, Mykola approves the Ukrainian line by line |
+| Photo | One portrait on the home page, supplied by Mykola |
+| Look | Calm and text-focused. Light and dark themes follow the system, with a manual switch |
+| Styling | Own CSS on top of `normalize.css`. No Tailwind or similar |
+| Browsers | A modern site built with current web platform features, following the Modern Web Guidance skill, plus separate CSS and scripts for outdated browsers, including Internet Explorer 11 |
+| Old browser testing | Not automated. Mykola checks old browsers himself |
+| Dependencies | **Every package must be confirmed by Mykola before it is added**, and everything that ends up in the bundle is strictly reviewed |
+| Accessibility | WCAG 2.2 level AAA |
+| Extras | Cloudflare Web Analytics only. No contact form, comments, newsletter or RSS |
+| Delivery | Pull requests run type checks, lint, build, Playwright and accessibility tests, and get a preview link. Merging to `main` publishes. GitHub Actions checks, Cloudflare deploys |
+| Commits and license | Commits use `mykola@zarichniuk.dev`. Code is MIT; texts and photo are all rights reserved |
+| Version 1 | Bio, experience and one finished post, "How I learned programming". No fixed deadline |
+
+## 2. What exists today
+
+- The CV (PDF, 6 pages, English only), which is the source for the bio and experience.
+- The `grill-me` and `grilling` skills in `.claude/skills/`, pinned in `skills-lock.json`.
+- The Modern Web Guidance plugin, enabled for this project in `.claude/settings.json`.
+- No code, design or Ukrainian text yet.
+
+## 3. Content
+
+### Bio
+
+Source facts from the CV:
+
+- Lead Front-End Engineer and Front-End Architect with fullstack experience, 15 years in commercial development.
+- Focus: React and TypeScript architecture, legacy modernization, governed AI-assisted development, testing strategy.
+- MSc in Applied Mathematics, Khmelnytskyi National University (2004–2010).
+- Based in Ukraine, works remotely. Ukrainian (native), English (C2).
+
+### Experience
+
+| Period | Role | Company |
+| --- | --- | --- |
+| Jan 2026 – present | Lead Front-End Engineer / Front-End Architect | NorthGRC |
+| Dec 2024 – Dec 2025 | Senior Full-Stack Developer | Enverus |
+| Dec 2023 – Dec 2024 | Senior Front-End Developer | Blue Yonder |
+| Aug 2021 – Dec 2023 | Senior Front-End Developer | HireVue |
+| Oct 2020 – Aug 2021 | Senior Front-End Developer | Blue Yonder |
+| Aug 2019 – Jun 2020 | Front-End Developer | AllyO (acquired by HireVue) |
+| Aug 2017 – Aug 2019 | Front-End Developer | Global Daily Fantasy Sports |
+| Sep 2016 – Dec 2017 | Teacher and Front-End Mentor (concurrent) | Stfalcon IT Academy |
+| Feb 2015 – Aug 2017 | Front-End Developer | CoreValue (now Avenga) |
+| Sep 2013 – Feb 2015 | Front-End Developer, then Team Lead | RexSoft |
+| Oct 2011 – Sep 2013 | Freelance Web Developer | Self-employed |
+
+The CV is dense and keyword-heavy because it is written for recruiters and screening software. The site needs a shorter rewrite, not a copy.
+
+### Blog
+
+1. **How I learned programming:** the overview of Mykola's path, and the launch post.
+2. **My first steps:** early paid work, from 2011.
+3. **Making a 12,500-cell data grid fast:** technical post, later.
+
+The CV gives only the outline: an applied mathematics degree, then freelancing with jQuery, PHP and MODX from 2011. The stories come from Mykola through an interview in Ukrainian, and the English version follows.
+
+## 4. Findings that affect the build
+
+1. **Use Cloudflare Workers static assets, not Pages.** Cloudflare now steers new projects there. A fully static Astro build needs no adapter and no Worker script. Security headers go in a plain `_headers` file. ([headers](https://developers.cloudflare.com/workers/static-assets/headers/), [Pages comparison](https://developers.cloudflare.com/workers/static-assets/migrate-from-pages/))
+2. **Pin TypeScript to 6.x.** TypeScript 7 is current (7.1.2), but `@astrojs/check` 0.9.12 only accepts 5.x or 6.x, so `.astro` files can't be type-checked with 7 yet.
+3. **Versions as of 2026-12-28:** Astro 7.5.3 (needs Node 22.23.4 or newer; 24.21.0 is installed), Wrangler 4.177.0.
+4. **Astro has i18n routing built in**, so two languages need no extra library. ([docs](https://docs.astro.build/en/guides/internationalization/))
+5. **Stitch can export a `DESIGN.md`** with design rules written for coding agents, which suits the planned handoff. ([Google](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-design-md/))
+6. **`origin` must use the `github.com-personal` SSH host**, so that pushes go through the personal account.
+7. **The repo is public**, so its full history is too. The CV PDF and drafts go into `.gitignore` before the first commit.
+8. **Internet Explorer 11 limits the CSS and scripts.** It ignores CSS custom properties, modern grid, `prefers-color-scheme`, WOFF2 fonts, WebP and AVIF images, and `type="module"` scripts, which is how Astro ships its scripts. `normalize.css` 8.0.1 supports IE 10+, and Astro's default scoped styles use attribute selectors, which IE 11 understands.
+9. **[Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) is an official Chrome team skill** with guides on current web practices. By default it uses features that are widely available in browsers and adds fallbacks for newer ones. IE 11 is outside that scope, so the support for it is our own. The skill is a development tool, runs the latest version from npm when used, and adds nothing to the bundle.
+
+## 5. Approach
+
+- **Pages:** home (bio, short experience, latest posts, contacts), experience timeline, blog list, single post, 404. Each exists in both languages.
+- **Language switcher:** opens the same page in the other language, or the blog list when a post has no translation.
+- **Domain:** `www.zarichniuk.dev` redirects to `zarichniuk.dev`.
+- **Content storage:** Markdown in Astro content collections with typed schemas, one file per language. No CMS or database.
+- **Rendering:** fully static, with almost no client-side JavaScript.
+- **SEO:** `hreflang` links, sitemap, social preview images, `Person` structured data.
+- **Accessibility:** AAA shapes the design, so it goes into the Stitch brief: text contrast of at least 7:1 (4.5:1 for large text) in both themes, targets of at least 44×44 px, clear focus outlines, lines of up to 80 characters, and link text that makes sense on its own. Automated tests cover only part of AAA, so each page also gets a manual review.
+- **Quality:** Lighthouse 95+, and a check that fails the build when a required translation is missing (posts are exempt).
+- **Modern CSS:** all of it, `normalize.css` included, sits in CSS cascade layers (`@layer`), with design tokens from `DESIGN.md` as custom properties and Astro scoped styles per component. Browsers without `@layer` skip it completely, so half-supported modern styles never break a page.
+- **Outdated browsers:** a tiny script in the page head checks for `@layer` support. Where it is missing, it loads `legacy.css` (`normalize.css` plus a simple light-theme layout) and, only if needed, `legacy.js`. Modern browsers never download these files. The HTML is the same for everyone, and images have a JPEG or PNG fallback.
+- **Without JavaScript:** all text, images, links and the language switcher still work. The theme switch appears only where its script runs.
+- **Bundle review:** a small script of our own fails CI when the built site contains code from a package that isn't on the approved list. The current list for the bundle is `normalize.css` only.
+- **Fonts:** self-hosted through Astro's built-in fonts API, no package. Any typeface chosen in Stitch must support Ukrainian Cyrillic, including ґ, є, і and ї.
+
+### Confirmed packages
+
+| Package | Purpose | Ships to visitors |
+| --- | --- | --- |
+| `astro` | The framework. Brings `sharp` for image optimization | No |
+| `normalize.css` 8.0.1 | Consistent base styles. 6 KB before compression, no dependencies | **Yes** |
+| `typescript` 6.0.3 | Type checking | No |
+| `@astrojs/check` | Type checking inside `.astro` files | No |
+| `wrangler` | Cloudflare deploys and local preview | No |
+| `@playwright/test` | Browser tests | No |
+| `@axe-core/playwright` | Accessibility tests | No |
+| `oxlint` | Linting, with no dependencies of its own | No |
+| `prettier`, `prettier-plugin-astro` | Formatting | No |
+
+Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astrojs/sitemap` (the sitemap is small enough to write by hand).
+
+## 6. Steps
+
+1. **Discovery:** finish the grill-me interview and record the answers here.
+2. **Repository:** `git init`, `.gitignore`, create the GitHub repo under the personal account, first push.
+3. **Content:** write the bio and experience in English, then Ukrainian. Mykola supplies the stories for the first posts.
+4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`.
+5. **Skeleton:** browser support policy in `CLAUDE.md`, Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. This doesn't depend on the design and can run alongside steps 3 and 4.
+6. **Build:** implement the pages from the design, then `legacy.css`. Mykola checks old browsers.
+7. **Launch:** accessibility, performance and translation review, then connect the domain.
+
+## 7. Open questions
+
+None block the start.
+
+**Needed from Mykola, not blocking the start:** two or three sites he likes (for the Stitch brief), the portrait, and `mykola@zarichniuk.dev` added to the GitHub account.
+
+## 8. Decision log
+
+| Date | Decision |
+| --- | --- |
+| 2026-12-28 | Initial constraints recorded (section 1) |
+| 2026-12-28 | Round 1 settled: goal, work details, contacts, note languages, URLs, repo, domain, design handoff, version 1 scope |
+| 2026-12-28 | Round 2 settled: CV, job detail, voice, photo, look, extras, own CSS, package approval, delivery, commits and license |
+| 2026-12-28 | Round 3 settled: name, blog, two-level experience, normalize.css, IE 11 support, package list, bundle review |
+| 2026-12-28 | Round 4 settled: modern site with separate legacy files, manual old browser checks, three detailed jobs on the home page |
+| 2026-12-28 | Plan approved. RSS dropped, accessibility target raised to AAA |
