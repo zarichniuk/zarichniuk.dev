@@ -43,8 +43,9 @@ _Last updated: 2026-12-28_
 ## 2. What exists today
 
 - The CV (PDF, 6 pages, English only), which is the source for the bio and experience.
-- The `grill-me` and `grilling` skills in `.claude/skills/`, pinned in `skills-lock.json`.
-- The Modern Web Guidance plugin, enabled for this project in `.claude/settings.json`.
+- Rules for all coding agents in `AGENTS.md`. `CLAUDE.md` imports it for Claude Code, and Antigravity reads it directly.
+- The `grill-me` and `grilling` skills in `.agents/skills/`, linked from `.claude/skills/` and pinned in `skills-lock.json`.
+- The Modern Web Guidance plugin, enabled for Claude Code in `.claude/settings.json` and installed in Antigravity.
 - No code, design or Ukrainian text yet.
 
 ## 3. Content
@@ -134,7 +135,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 2. **Repository:** `git init`, `.gitignore`, create the GitHub repo under the personal account, first push.
 3. **Content:** write the bio and experience in English, then Ukrainian. Done.
 4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`.
-5. **Skeleton:** browser support policy in `CLAUDE.md`, Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. This doesn't depend on the design and can run alongside steps 3 and 4.
+5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. This doesn't depend on the design and can run alongside steps 3 and 4.
 6. **Build:** implement the pages from the design, then `legacy.css`. Mykola checks old browsers.
 7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.
 8. **Launch:** accessibility, performance and translation review, then connect the domain.
@@ -165,3 +166,4 @@ None block the start.
 | 2026-12-28 | Round 4 settled: modern site with separate legacy files, manual old browser checks, three detailed jobs on the home page |
 | 2026-12-28 | Plan approved. RSS dropped, accessibility target raised to AAA |
 | 2026-12-28 | Bio and experience texts approved. The first post is written after the basic site is ready, before launch |
+| 2026-12-28 | The project is worked on with both Claude Code and Antigravity. Shared rules live in `AGENTS.md`, shared skills in `.agents/skills/` |
