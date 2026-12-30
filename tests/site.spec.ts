@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { globSync } from 'node:fs';
 
 const site = 'https://zarichniuk.dev';
 
@@ -10,10 +11,19 @@ const pairs = [
   ['/blog/', '/uk/blog/'],
 ] as const;
 
-const pages = pairs.flatMap(([en, uk]) => [
-  { path: en, lang: 'en' },
-  { path: uk, lang: 'uk' },
-]);
+// Every blog post is tested as soon as its file exists.
+const posts = globSync('{en,uk}/*.md', { cwd: 'src/content/blog' }).map((file) => {
+  const [lang = '', slug = ''] = file.replace(/\.md$/, '').split('/');
+  return { path: `${lang === 'uk' ? '/uk' : ''}/blog/${slug}/`, lang };
+});
+
+const pages = [
+  ...pairs.flatMap(([en, uk]) => [
+    { path: en, lang: 'en' },
+    { path: uk, lang: 'uk' },
+  ]),
+  ...posts,
+];
 const notFound = [
   { path: '/missing/', lang: 'en', heading: 'Page not found' },
   { path: '/uk/missing/', lang: 'uk', heading: 'Сторінку не знайдено' },
@@ -86,6 +96,16 @@ for (const [en, uk] of pairs) {
   });
 }
 
+for (const { path, lang } of posts) {
+  test(`${path} marks the blog as the current section and leads back to it`, async ({ page }) => {
+    await page.goto(path);
+    const blog = lang === 'uk' ? '/uk/blog/' : '/blog/';
+    await expect(page.locator('header [aria-current]')).toHaveAttribute('href', blog);
+    await page.locator('article a').first().click();
+    await expect(page).toHaveURL(blog);
+  });
+}
+
 for (const { path, lang, heading } of notFound) {
   test(`${path} is a 404 page in "${lang}"`, async ({ page }) => {
     const response = await page.goto(path);
@@ -124,7 +144,8 @@ test('Ukrainian dates use full month names', async ({ page }) => {
 for (const path of ['/', '/uk/', '/experience/', '/uk/experience/']) {
   test(`${path} starts with NorthGRC, Enverus and Sezam4Mam`, async ({ page }) => {
     await page.goto(path);
-    const jobs = page.locator('article');
+    // On the home page, a list of posts can follow the jobs.
+    const jobs = page.locator('.entries').first().locator('article');
     await expect(jobs).toHaveCount(path.endsWith('experience/') ? 12 : 3);
     for (const [index, company] of ['NorthGRC', 'Enverus', 'Sezam4Mam'].entries()) {
       await expect(jobs.nth(index)).toContainText(`${company} ·`);

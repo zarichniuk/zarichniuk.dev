@@ -22,7 +22,8 @@ const { lang, title, description, path, translated = true } = Astro.props;
 const { siteName, skipLink } = ui[lang];
 
 // Ukrainian pages use the Latin file too, for digits, punctuation and technology names.
-const preload = [{ subset: 'latin' }, ...(lang === 'uk' ? [{ subset: 'cyrillic' }] : [])];
+const subsets = lang === 'uk' ? ['latin', 'cyrillic'] : ['latin'];
+const preload = subsets.map((subset) => ({ subset, style: 'normal' }));
 ---
 
 <!doctype html>
