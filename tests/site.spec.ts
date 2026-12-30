@@ -176,22 +176,51 @@ test('both alphabets use the site typeface', async ({ page }) => {
   expect(loaded).toContain(false);
 });
 
-test('components override the base styles, which override normalize.css', async ({ page }) => {
-  await page.goto('/');
-  // Layers get their priority from the order in which they first appear.
-  const layers = await page.evaluate(() => {
-    // The inline sheet holds only the font faces, which don't compete with other styles.
-    const files = [...document.styleSheets].filter((sheet) => sheet.href);
-    const names = files.flatMap((sheet) =>
-      [...sheet.cssRules].flatMap((rule) => {
-        if (rule instanceof CSSLayerStatementRule) return [...rule.nameList];
-        return rule instanceof CSSLayerBlockRule ? [rule.name] : ['(no layer)'];
-      }),
-    );
-    return [...new Set(names)];
+for (const { path } of [...pages, ...notFound]) {
+  test(`${path} puts components over base styles over normalize.css`, async ({ page }) => {
+    await page.goto(path);
+    // Layers get their priority from the order in which they first appear.
+    const layers = await page.evaluate(() => {
+      const names = [...document.styleSheets].flatMap((sheet) =>
+        [...sheet.cssRules].flatMap((rule) => {
+          if (rule instanceof CSSLayerStatementRule) return [...rule.nameList];
+          if (rule instanceof CSSLayerBlockRule) return [rule.name];
+          // Astro's inline font styles are outside the layers and set only the typeface.
+          return sheet.href ? ['(no layer)'] : [];
+        }),
+      );
+      return [...new Set(names)];
+    });
+    expect(layers).toEqual(['normalize', 'base', 'components']);
   });
-  expect(layers).toEqual(['normalize', 'base', 'components']);
-});
+}
+
+for (const { path, name } of [
+  { path: '/', name: 'Mykola Zarichniuk' },
+  { path: '/uk/', name: 'Микола Зарічнюк' },
+]) {
+  test(`${path} shows the portrait above the name on phones and beside it on desktop`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const portrait = page.getByRole('img', { name });
+    await expect(portrait).toHaveJSProperty('complete', true);
+    await expect(portrait).not.toHaveJSProperty('naturalWidth', 0);
+
+    const boxes = async () => {
+      const image = await portrait.boundingBox();
+      const heading = await page.getByRole('heading', { level: 1 }).boundingBox();
+      if (!image || !heading) throw new Error('The portrait or the name is not visible.');
+      return { image, heading };
+    };
+    const desktop = await boxes();
+    expect(desktop.image.x).toBeGreaterThan(desktop.heading.x + desktop.heading.width);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const phone = await boxes();
+    expect(phone.heading.y).toBeGreaterThan(phone.image.y + phone.image.height);
+  });
+}
 
 test('pages load without script files, errors or other sites', async ({ page, baseURL }) => {
   const problems: string[] = [];

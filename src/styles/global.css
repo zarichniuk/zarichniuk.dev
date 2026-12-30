@@ -1,9 +1,8 @@
 /*
  * Design tokens and base styles, from the design in drafts/design/DESIGN.md.
  * Everything stays inside cascade layers: browsers without @layer skip it all.
+ * The order of the layers is set in `Base.astro`, before any stylesheet.
  */
-@layer normalize, base, components;
-
 @import 'normalize.css' layer(normalize);
 
 @layer base {
@@ -44,8 +43,11 @@
     --space-xl: 3rem;
     --space-xxl: 4rem;
     --space-section: 6rem;
+    /* Between paragraphs of running text: 1.5 times the line height, for WCAG 1.4.8. */
+    --space-paragraph: 2.75rem;
 
     --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
 
     --column: 45rem;
     --measure: 42.5rem;
@@ -61,6 +63,8 @@
       --text-headline-sm: 1.5rem;
       --text-body-lg: 1.5rem;
       --text-body-md: 1.25rem;
+
+      --space-paragraph: 3rem;
     }
   }
 
@@ -140,6 +144,21 @@
     box-sizing: border-box;
     min-block-size: var(--target);
     min-inline-size: var(--target);
+  }
+
+  /* A list of jobs or posts. */
+  .entries {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xxl);
+    max-inline-size: var(--measure);
+  }
+
+  /* Dates, companies and other details in quiet text. */
+  .meta {
+    color: var(--text-quiet);
+    font-size: var(--text-label-md);
+    line-height: 1.5;
   }
 
   .visually-hidden {

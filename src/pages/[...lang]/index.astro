@@ -1,6 +1,8 @@
 ---
+import { Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import portrait from '../../assets/portrait.jpg';
 import JobEntry from '../../components/JobEntry.astro';
 import PostList from '../../components/PostList.astro';
 import { langPaths } from '../../i18n/routes';
@@ -25,16 +27,32 @@ const posts = (await getPosts(lang)).slice(0, 3);
 ---
 
 <Base lang={lang} description={home.data.tagline} path="">
-  <h1>{home.data.title}</h1>
-  <p>{home.data.tagline}</p>
-  <Bio />
+  <div class="intro">
+    <Picture
+      class="portrait"
+      src={portrait}
+      alt={t.siteName}
+      width={176}
+      height={220}
+      densities={[1, 2, 3]}
+      formats={['avif', 'webp']}
+      loading="eager"
+    />
+    <div class="bio">
+      <h1>{home.data.title}</h1>
+      <p class="tagline">{home.data.tagline}</p>
+      <Bio />
+    </div>
+  </div>
 
   <section>
     <h2>{t.experience}</h2>
-    {jobs.map((job) => (
-      <JobEntry lang={lang} job={job} version="highlight" />
-    ))}
-    <p>
+    <div class="entries">
+      {jobs.map((job) => (
+        <JobEntry lang={lang} job={job} version="highlight" />
+      ))}
+    </div>
+    <p class="more">
       <a class="action" href={getRelativeLocaleUrl(lang, 'experience/')}>
         {t.fullExperience} →
       </a>
@@ -45,7 +63,7 @@ const posts = (await getPosts(lang)).slice(0, 3);
     <section>
       <h2>{t.blog}</h2>
       <PostList lang={lang} posts={posts} heading="h3" />
-      <p>
+      <p class="more">
         <a class="action" href={getRelativeLocaleUrl(lang, 'blog/')}>
           {t.allPosts} →
         </a>
@@ -53,7 +71,78 @@ const posts = (await getPosts(lang)).slice(0, 3);
     </section>
   )}
 
-  <section>
+  <section class="contact">
     <Contact />
   </section>
 </Base>
+
+<style>
+  @layer components {
+    /* The portrait is above the name on small screens and beside the text on larger ones. */
+    .intro {
+      display: grid;
+      gap: var(--space-md);
+
+      @media (width >= 48rem) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: var(--space-lg);
+
+        > :global(picture) {
+          order: 1;
+        }
+      }
+    }
+
+    .portrait {
+      display: block;
+      object-fit: cover;
+      box-sizing: border-box;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--surface-tinted);
+    }
+
+    h1 {
+      margin-block-end: var(--space-xs);
+    }
+
+    .tagline {
+      margin-block: 0 var(--space-md);
+      font-size: var(--text-body-lg);
+      line-height: 1.5;
+    }
+
+    /* The texts come from Markdown, which has no scope of its own. */
+    .bio > :global(p:not([class])) {
+      margin-block: 0;
+    }
+
+    .bio > :global(p:not([class]) + p) {
+      margin-block-start: var(--space-paragraph);
+    }
+
+    section {
+      margin-block-start: var(--space-section);
+    }
+
+    h2 {
+      margin-block: 0 var(--space-lg);
+    }
+
+    .more {
+      margin-block: var(--space-lg) 0;
+    }
+
+    .contact > :global(p) {
+      margin-block: 0;
+      font-size: var(--text-body-lg);
+      line-height: 1.5;
+    }
+
+    .contact > :global(p + p) {
+      margin-block-start: var(--space-sm);
+      color: var(--text-quiet);
+      font-size: var(--text-label-md);
+    }
+  }
+</style>

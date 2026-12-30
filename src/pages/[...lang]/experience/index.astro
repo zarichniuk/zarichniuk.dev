@@ -25,11 +25,21 @@ const title = page.data.title ?? t.experience;
 <Base lang={lang} title={title} path="experience/">
   <h1>{title}</h1>
   <Intro />
-  {jobs.map((job) => (
-    <JobEntry lang={lang} job={job} version="full" />
-  ))}
+  <div class="entries">
+    {jobs.map((job) => (
+      <JobEntry lang={lang} job={job} version="full" />
+    ))}
+  </div>
   <section>
     <h2>{t.education}</h2>
     <Education />
   </section>
 </Base>
+
+<style>
+  @layer components {
+    .entries {
+      margin-block-start: var(--space-xxl);
+    }
+  }
+</style>
