@@ -327,6 +327,17 @@ test('pages load without script files, errors or other sites', async ({ page, ba
   expect(problems).toEqual([]);
 });
 
+test('every icon in the page head exists', async ({ page, request }) => {
+  await page.goto('/uk/experience/');
+  const icons = page.locator('link[rel=icon], link[rel=apple-touch-icon]');
+  await expect(icons).toHaveCount(3);
+  for (const icon of await icons.all()) {
+    const response = await request.get((await icon.getAttribute('href')) ?? '');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toMatch(/^image\//);
+  }
+});
+
 test('security and cache headers are set', async ({ request }) => {
   const page = await request.get('/');
   expect(page.headers()['content-security-policy']).toContain("default-src 'none'");

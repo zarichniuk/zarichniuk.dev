@@ -115,6 +115,7 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 - **Domain:** `www.zarichniuk.dev` redirects to `zarichniuk.dev`.
 - **Content storage:** Markdown in Astro content collections with typed schemas, one file per language. No CMS or database.
 - **Images in posts:** Markdown images sit next to the post and become WebP. A caption needs `<figure>` around the image and `<figcaption>`, with empty lines around the Markdown. The JPEG or PNG fallback for outdated browsers is still to be added, with `legacy.css` or the first post that has an image.
+- **Icons:** Mykola's logo in `public/`: `favicon.svg` for modern browsers, light and dark, `favicon.ico` (16, 32 and 48 px) for old ones and `apple-touch-icon.png` for iPhones. Lines are thicker than in the original logo, to stay readable at 16 px. The `.ico` and `.png` were made once from the SVG with `sharp`, which Astro includes.
 - **Rendering:** fully static, with almost no client-side JavaScript.
 - **SEO:** `hreflang` links, sitemap, social preview images, `Person` structured data.
 - **Accessibility:** AAA shapes the design, so it goes into the Stitch brief: text contrast of at least 7:1 (4.5:1 for large text) in both themes, targets of at least 44×44 px, focus-visible skip link and thick focus outlines (≥3 px with offset), lines of up to 80 characters, reflow down to 320 px minimum width without horizontal page scroll, no decorative animations, and link text that makes sense on its own. Automated tests cover only part of AAA, so each page also gets a manual review.
