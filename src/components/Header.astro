@@ -16,8 +16,13 @@ const { lang, currentPath, isPage, alternatePath } = Astro.props;
 const t = ui[lang];
 const other = otherLang(lang);
 
-const current = (href: string) => (isPage && href === currentPath ? 'page' : undefined);
 const home = getRelativeLocaleUrl(lang);
+/** "page" for the open page, "true" for the section it belongs to, such as the blog for a post. */
+const current = (href: string) => {
+  if (!isPage) return undefined;
+  if (href === currentPath) return 'page';
+  return href !== home && currentPath.startsWith(href) ? 'true' : undefined;
+};
 const links = [
   { href: getRelativeLocaleUrl(lang, 'experience/'), label: t.experience },
   { href: getRelativeLocaleUrl(lang, 'blog/'), label: t.blog },
@@ -90,7 +95,7 @@ const links = [
         text-decoration: none;
       }
 
-      &[aria-current='page'] {
+      &[aria-current] {
         /* The top padding keeps the text level with the other links. */
         padding-block-start: 2px;
         border-block-end: 2px solid;

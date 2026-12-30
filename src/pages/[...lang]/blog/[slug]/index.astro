@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { langParam } from '../../../../i18n/routes';
-import { ui } from '../../../../i18n/ui';
+import { otherLang, ui } from '../../../../i18n/ui';
 import Base from '../../../../layouts/Base.astro';
 import { getAllPosts, type Post } from '../../../../lib/content';
 import { formatDate, isoDate } from '../../../../lib/dates';
@@ -21,6 +21,9 @@ interface Props {
 const { slug, lang, translated, entry } = Astro.props.post;
 const { title, date, summary } = entry.data;
 const { Content } = await render(entry);
+const t = ui[lang];
+const other = otherLang(lang);
+const blog = getRelativeLocaleUrl(lang, 'blog/');
 ---
 
 <Base
@@ -31,15 +34,149 @@ const { Content } = await render(entry);
   translated={translated}
 >
   <article>
+    <a class="action back" href={blog}>
+      ← {t.backToBlog}
+    </a>
     <h1>{title}</h1>
-    <p>
+    <p class="meta">
       <time datetime={isoDate(date)}>{formatDate(date, lang)}</time>
     </p>
-    <Content />
+    {translated && (
+      <a class="action" href={getRelativeLocaleUrl(other, `blog/${slug}/`)} hreflang={other}>
+        {t.readInOtherLanguage}
+      </a>
+    )}
+    <p class="lead">{summary}</p>
+    <div class="body">
+      <Content />
+    </div>
+    <p class="end">
+      <a class="action" href={blog}>
+        ← {t.backToBlog}
+      </a>
+    </p>
   </article>
-  <p>
-    <a class="action" href={getRelativeLocaleUrl(lang, 'blog/')}>
-      ← {ui[lang].backToBlog}
-    </a>
-  </p>
 </Base>
+
+<style>
+  @layer components {
+    article {
+      max-inline-size: var(--measure);
+    }
+
+    .action {
+      font-size: var(--text-label-md);
+    }
+
+    h1 {
+      margin-block: var(--space-sm) var(--space-xs);
+    }
+
+    .meta {
+      margin: 0;
+    }
+
+    .lead {
+      margin-block: var(--space-md) 0;
+      font-size: var(--text-body-lg);
+      line-height: 1.5;
+    }
+
+    .end {
+      margin-block: var(--space-xl) 0;
+      padding-block-start: var(--space-sm);
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    /* The article comes from Markdown, which has no scope of its own. */
+    .body {
+      margin-block-start: var(--space-xl);
+
+      > :global(*) {
+        margin-block: var(--space-paragraph) 0;
+      }
+
+      > :global(:first-child) {
+        margin-block-start: 0;
+      }
+
+      > :global(h2) {
+        margin-block-start: var(--space-xxl);
+      }
+
+      /* A heading stays close to the text it introduces. */
+      > :global(:is(h2, h3) + *) {
+        margin-block-start: var(--space-sm);
+      }
+
+      :global(:is(ul, ol)) {
+        display: grid;
+        gap: var(--space-xs);
+        padding-inline-start: var(--space-md);
+      }
+
+      :global(blockquote) {
+        margin-inline: 0;
+        padding-inline-start: var(--space-md);
+        border-inline-start: 3px solid var(--hairline);
+        font-style: italic;
+      }
+
+      :global(:is(blockquote, figure) > p) {
+        margin: 0;
+      }
+
+      :global(blockquote > p + p) {
+        margin-block-start: var(--space-paragraph);
+      }
+
+      :global(figure) {
+        display: grid;
+        gap: var(--space-xs);
+        margin-inline: 0;
+      }
+
+      :global(img) {
+        display: block;
+        box-sizing: border-box;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-md);
+        background: var(--surface-tinted);
+      }
+
+      :global(figcaption) {
+        color: var(--text-quiet);
+        font-size: var(--text-label-md);
+        line-height: 1.5;
+      }
+
+      :global(pre) {
+        padding: var(--space-md);
+        border-radius: var(--radius-sm);
+        background: var(--surface-tinted);
+        font-size: var(--text-code-md);
+      }
+
+      /* Class names from scripts/code-classes.mjs. Each colour has a contrast of 7:1. */
+      :global(.token-comment) {
+        color: var(--text-quiet);
+      }
+
+      :global(.token-keyword) {
+        color: light-dark(#6b2a6e, #ddb3e0);
+      }
+
+      :global(:is(.token-string, .token-string-expression, .token-link, .token-inserted)) {
+        color: var(--accent);
+      }
+
+      :global(.token-function) {
+        color: light-dark(#1f4482, #a9c7f5);
+      }
+
+      :global(:is(.token-constant, .token-deleted)) {
+        color: light-dark(#7a3410, #f0b98f);
+      }
+    }
+  }
+</style>
