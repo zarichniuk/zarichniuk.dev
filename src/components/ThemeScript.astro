@@ -1,0 +1,37 @@
+---
+// Runs before the page is drawn, so a chosen theme never flashes. The `<meta>` holds
+// the choice and `global.css` maps it to `color-scheme`. "light dark" follows the system.
+//
+// Choosing the theme the system already uses clears the choice, so the page follows the
+// system again. `pageshow` covers pages the browser restores with an older choice.
+// Everything here ends up in every page: keep it short and leave comments out of it.
+---
+
+<meta name="color-scheme" content="light dark" />
+<script is:inline>
+  (() => {
+    const key = 'color-scheme';
+    const both = 'light dark';
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    const restore = () => {
+      try {
+        meta.content = sessionStorage.getItem(key) || both;
+      } catch {}
+    };
+    restore();
+    addEventListener('pageshow', (event) => {
+      if (event.persisted) restore();
+    });
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.theme-toggle')) return;
+      const system = systemDark.matches ? 'dark' : 'light';
+      const shown = meta.content === both ? system : meta.content;
+      const next = shown === 'dark' ? 'light' : 'dark';
+      meta.content = next === system ? both : next;
+      try {
+        sessionStorage.setItem(key, meta.content);
+      } catch {}
+    });
+  })();
+</script>

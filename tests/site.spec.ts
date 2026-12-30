@@ -127,11 +127,62 @@ test('the skip link is the first stop and leads to the content', async ({ page }
   await expect(page.getByRole('main')).toBeFocused();
 });
 
+for (const { system, other, name, back } of [
+  { system: 'light', other: 'dark', name: 'Switch to dark theme', back: 'Switch to light theme' },
+  { system: 'dark', other: 'light', name: 'Switch to light theme', back: 'Switch to dark theme' },
+] as const) {
+  test(`the theme switch overrides a ${system} system theme and goes back`, async ({ page }) => {
+    const background = () =>
+      page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+    const colors = { light: 'rgb(250, 250, 247)', dark: 'rgb(21, 24, 22)' };
+
+    await page.emulateMedia({ colorScheme: system });
+    await page.goto('/');
+    expect(await background()).toBe(colors[system]);
+
+    await page.getByRole('button', { name }).click();
+    expect(await background()).toBe(colors[other]);
+
+    // The choice lasts for the visit, on every page.
+    await page.getByRole('link', { name: 'Blog', exact: true }).click();
+    await expect(page).toHaveURL('/blog/');
+    expect(await background()).toBe(colors[other]);
+
+    // Back to the system theme, which the page then follows again.
+    await page.getByRole('button', { name: back }).click();
+    expect(await background()).toBe(colors[system]);
+    await page.emulateMedia({ colorScheme: other });
+    expect(await background()).toBe(colors[other]);
+  });
+}
+
+test('the theme switch is hidden without scripts', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Українська' })).toBeVisible();
+  await expect(page.getByRole('button')).toHaveCount(0);
+  await context.close();
+});
+
+test('both alphabets use the site typeface', async ({ page }) => {
+  await page.goto('/uk/');
+  const loaded = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const faces = [...document.fonts].filter((face) => face.status === 'loaded');
+    return faces.map((face) => face.unicodeRange.includes('U+400-45F'));
+  });
+  expect(loaded).toContain(true);
+  expect(loaded).toContain(false);
+});
+
 test('components override the base styles, which override normalize.css', async ({ page }) => {
   await page.goto('/');
   // Layers get their priority from the order in which they first appear.
   const layers = await page.evaluate(() => {
-    const names = [...document.styleSheets].flatMap((sheet) =>
+    // The inline sheet holds only the font faces, which don't compete with other styles.
+    const files = [...document.styleSheets].filter((sheet) => sheet.href);
+    const names = files.flatMap((sheet) =>
       [...sheet.cssRules].flatMap((rule) => {
         if (rule instanceof CSSLayerStatementRule) return [...rule.nameList];
         return rule instanceof CSSLayerBlockRule ? [rule.name] : ['(no layer)'];
@@ -142,7 +193,7 @@ test('components override the base styles, which override normalize.css', async 
   expect(layers).toEqual(['normalize', 'base', 'components']);
 });
 
-test('pages load without scripts, errors or other sites', async ({ page, baseURL }) => {
+test('pages load without script files, errors or other sites', async ({ page, baseURL }) => {
   const problems: string[] = [];
   page.on('console', (message) => {
     if (message.type() === 'error') problems.push(message.text());
@@ -159,6 +210,8 @@ test('pages load without scripts, errors or other sites', async ({ page, baseURL
 test('security and cache headers are set', async ({ request }) => {
   const page = await request.get('/');
   expect(page.headers()['content-security-policy']).toContain("default-src 'none'");
+  expect(page.headers()['content-security-policy']).toMatch(/script-src 'sha256-[^;]+;/);
+  expect(page.headers()['content-security-policy']).not.toContain('unsafe-inline');
   expect(page.headers()['x-content-type-options']).toBe('nosniff');
 
   const stylesheet = /\/_astro\/[^"]+\.css/.exec(await page.text())?.[0] ?? '';

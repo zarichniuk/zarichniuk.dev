@@ -1,5 +1,5 @@
 /*
- * Plain skeleton styles. The design from drafts/design/ replaces them in step 6.
+ * Design tokens and base styles, from the design in drafts/design/DESIGN.md.
  * Everything stays inside cascade layers: browsers without @layer skip it all.
  */
 @layer normalize, base, components;
@@ -8,30 +8,113 @@
 
 @layer base {
   :root {
+    /* The theme switch changes the <meta>. Without a choice, the system decides. */
     color-scheme: light dark;
-    background: Canvas;
-    color: CanvasText;
+
+    &:has(> head > meta[name='color-scheme'][content='light']) {
+      color-scheme: light;
+    }
+
+    &:has(> head > meta[name='color-scheme'][content='dark']) {
+      color-scheme: dark;
+    }
+
+    /* Colours. Text on either surface has a contrast of at least 7:1. */
+    --surface: light-dark(#fafaf7, #151816);
+    --surface-tinted: light-dark(#f0f0ea, #1f2421);
+    --text: light-dark(#1e211f, #eceeea);
+    --text-quiet: light-dark(#464b47, #b9c0ba);
+    --accent: light-dark(#0b5345, #8fd3bd);
+    --on-accent: light-dark(#fafaf7, #151816);
+    --hairline: light-dark(#d5d5cb, #3a423d);
+
+    /* Text sizes. The larger screen sizes are below. */
+    --text-headline-lg: 2.125rem;
+    --text-headline-md: 1.625rem;
+    --text-headline-sm: 1.375rem;
+    --text-body-lg: 1.25rem;
+    --text-body-md: 1.125rem;
+    --text-label-lg: 1.125rem;
+    --text-label-md: 1.0625rem;
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-xxl: 4rem;
+    --space-section: 6rem;
+
+    --radius-sm: 0.25rem;
+
     --column: 45rem;
     --measure: 42.5rem;
+    --margin: 1.25rem;
     --target: 2.75rem;
+
+    background: var(--surface);
+    color: var(--text);
+
+    @media (width >= 48rem) {
+      --text-headline-lg: 2.75rem;
+      --text-headline-md: 1.875rem;
+      --text-headline-sm: 1.5rem;
+      --text-body-lg: 1.5rem;
+      --text-body-md: 1.25rem;
+    }
   }
 
   body {
     max-inline-size: var(--column);
     margin-inline: auto;
-    padding: 1.25rem;
-    font-family: system-ui, sans-serif;
-    font-size: 1.125rem;
+    padding: var(--space-lg) var(--margin);
+    font-family: var(--font-serif);
+    font-size: var(--text-body-md);
     line-height: 1.6;
     overflow-wrap: break-word;
+
+    @media (width >= 48rem) {
+      padding-block: var(--space-xl);
+    }
   }
 
   :where(p, li) {
     max-inline-size: var(--measure);
+    text-wrap: pretty;
   }
 
   :where(h1, h2, h3) {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  :where(h1) {
+    margin-block: 0 var(--space-md);
+    font-size: var(--text-headline-lg);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  :where(h2) {
+    margin-block: var(--space-xxl) var(--space-sm);
+    font-size: var(--text-headline-md);
     line-height: 1.25;
+  }
+
+  :where(h3) {
+    margin-block: var(--space-xl) var(--space-xs);
+    font-size: var(--text-headline-sm);
+    line-height: 1.3;
+  }
+
+  :where(a) {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 
   :where(pre) {
@@ -44,7 +127,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid;
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
 }
@@ -54,7 +137,17 @@
   .action {
     display: inline-flex;
     align-items: center;
+    box-sizing: border-box;
     min-block-size: var(--target);
     min-inline-size: var(--target);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

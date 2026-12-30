@@ -2,7 +2,7 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Cloudflare is connected and deploys it. Next: build the pages from the design (step 6). Mykola approved the Ukrainian text and may still adjust it right before launch.
+**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Cloudflare is connected and deploys it. The first part of the design (step 6) is built: colours, typeface, header, footer and the theme switch. Next: the home page. Mykola approved the Ukrainian text and may still adjust it right before launch.
 
 _Last updated: 2026-12-30_
 
@@ -50,7 +50,8 @@ _Last updated: 2026-12-30_
 - The `grill-me` and `grilling` skills in `.agents/skills/`, linked from `.claude/skills/` and pinned in `skills-lock.json`.
 - The Modern Web Guidance plugin, enabled for Claude Code in `.claude/settings.json` and installed in Antigravity.
 - The finished design, exported from Stitch to `drafts/design/`: `DESIGN.md`, HTML and light and dark screenshots of all eight screens, component samples and the portrait. It is ignored by git because it contains draft text, so it exists only on Mykola's computer.
-- The Astro skeleton: all pages in both languages, content collections, the bundle review, Playwright and accessibility tests, and the GitHub Actions workflow. Not included yet: the design, the theme switch, the portrait, `legacy.css`, social preview images and `Person` structured data.
+- The Astro skeleton: all pages in both languages, content collections, the bundle review, Playwright and accessibility tests, and the GitHub Actions workflow.
+- The design foundation: colours and sizes as custom properties in `src/styles/global.css`, Source Serif 4, the header, the footer and the theme switch. Not included yet: the page layouts, the portrait, `legacy.css`, social preview images and `Person` structured data.
 
 ## 3. Content
 
@@ -101,7 +102,7 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 7. **The repo is public**, so its full history is too. The CV PDF and drafts go into `.gitignore` before the first commit.
 8. **Internet Explorer 11 limits the CSS and scripts.** It ignores CSS custom properties, modern grid, `prefers-color-scheme`, WOFF2 fonts, WebP and AVIF images, and `type="module"` scripts, which is how Astro ships its scripts. `normalize.css` 8.0.1 supports IE 10+, and Astro's default scoped styles use attribute selectors, which IE 11 understands.
 9. **[Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) is an official Chrome team skill** with guides on current web practices. By default it uses features that are widely available in browsers and adds fallbacks for newer ones. IE 11 is outside that scope, so the support for it is our own. The skill is a development tool, runs the latest version from npm when used, and adds nothing to the bundle.
-10. **The Content-Security-Policy in `public/_headers` blocks inline styles and all scripts.** Astro's code highlighting (Shiki) writes inline `style` attributes, so code blocks need class-based colours before the first technical post. The theme switch, `legacy.js` and Cloudflare Web Analytics each need their own `script-src` permission.
+10. **The Content-Security-Policy blocks inline styles and scripts, except our own.** The theme script and Astro's font styles are inline. `scripts/inline-csp.mjs` adds the hash of each to `_headers` during the build, so new inline scripts need no extra work. Inline `style` attributes stay blocked, and Astro's code highlighting (Shiki) writes them, so code blocks need class-based colours before the first technical post. `legacy.js` and Cloudflare Web Analytics are separate files and each need their own `script-src` permission.
 11. **pnpm blocks install scripts and very new releases by default.** The scripts of `esbuild` and `workerd` stay blocked, since both work without them. pnpm chose Astro 7.5.4 because 7.5.5 was one day old.
 
 ## 5. Approach
@@ -119,7 +120,7 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 - **Outdated browsers:** a tiny script in the page head checks for `@layer` support. Where it is missing, it loads `legacy.css` (`normalize.css` plus a simple light-theme layout) and, only if needed, `legacy.js`. Modern browsers never download these files. The HTML is the same for everyone, and images have a JPEG or PNG fallback.
 - **Without JavaScript:** all text, images, links, the visible two-row mobile header and the language switcher still work. The 2-state theme switch appears only where its script runs, storing manual overrides in `sessionStorage`.
 - **Bundle review:** a small Astro integration of our own (`scripts/bundle-review.mjs`) fails the build when the built site contains code from a package that isn't on the approved list. The current list for the bundle is `normalize.css` only.
-- **Fonts:** self-hosted through Astro's built-in fonts API, no package. One self-hosted family (Source Serif 4, from the Stitch design) for headings, body and UI, paired with the system monospace stack for code; must support Ukrainian Cyrillic, including ґ, є, і and ї.
+- **Fonts:** self-hosted through Astro's built-in fonts API, no package. One self-hosted family (Source Serif 4, from the Stitch design) for headings, body and UI, paired with the system monospace stack for code; must support Ukrainian Cyrillic, including ґ, є, і and ї. The build downloads the font files from Google Fonts, and visitors get them only from our own domain. Weights 400 and 600 are included; italic is added with the blog post page.
 
 ### Confirmed packages
 
@@ -144,7 +145,12 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 3. **Content:** write the bio and experience in English, then Ukrainian — business-owner-friendly copy for the home page, recruiter-friendly copy for the detailed experience page. In progress.
 4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`. Done, exported to `drafts/design/`.
 5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. Done.
-6. **Build:** implement the pages from the design in `drafts/design/`, then `legacy.css`. Mykola checks old browsers.
+6. **Build:** implement the pages from the design in `drafts/design/`, in parts:
+   1. Foundation: colours, typeface, text sizes, header, footer, skip link and theme switch. Done.
+   2. Home page, with the portrait and the job and post entries.
+   3. Experience page.
+   4. Blog list, blog post (italic, quotes, images, code colours) and 404 pages.
+   5. `legacy.css` and `legacy.js`. Mykola checks old browsers.
 7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.
 8. **Launch:** accessibility and performance review, Mykola's last look at the Ukrainian text, then connect the domain.
 
@@ -184,3 +190,4 @@ None block the start.
 | 2026-12-30 | Rebase only: no merge commits and no squashing, enforced on GitHub |
 | 2026-12-30 | Ukrainian texts and interface labels approved, with a last look before launch. Sezam4Mam comes third, after Enverus, on the home and experience pages |
 | 2026-12-30 | Cloudflare connected through Workers Builds, with public preview links and no Cloudflare Access |
+| 2026-12-30 | Design build split into five parts (step 6). In the theme switch, choosing the theme the system already uses clears the choice, so the site follows the system again |
