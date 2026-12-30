@@ -1,9 +1,11 @@
 ---
 // First, so that its @layer order comes before the styles of any component.
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import ThemeScript from '../components/ThemeScript.astro';
 import { languages, ui, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -19,6 +21,9 @@ interface Props {
 
 const { lang, title, description, path, translated = true } = Astro.props;
 const { siteName, skipLink } = ui[lang];
+
+// Ukrainian pages use the Latin file too, for digits, punctuation and technology names.
+const preload = [{ subset: 'latin' }, ...(lang === 'uk' ? [{ subset: 'cyrillic' }] : [])];
 ---
 
 <!doctype html>
@@ -26,6 +31,8 @@ const { siteName, skipLink } = ui[lang];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeScript />
+    <Font cssVariable="--font-serif" preload={preload} />
     <title>{title ? `${title} | ${siteName}` : siteName}</title>
     {description && <meta name="description" content={description} />}
     {path === undefined ? (
@@ -63,14 +70,22 @@ const { siteName, skipLink } = ui[lang];
   @layer components {
     .skip-link {
       position: absolute;
-      inset-block-start: 0.5rem;
-      inset-inline-start: 0.5rem;
-      padding: 0.75rem 1rem;
-      background: Canvas;
+      inset-block-start: var(--space-sm);
+      inset-inline-start: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: var(--text-label-lg);
+      line-height: 1.4;
 
       &:not(:focus) {
         clip-path: inset(50%);
       }
+    }
+
+    main {
+      margin-block: var(--space-section);
     }
 
     main:focus {

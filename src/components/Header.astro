@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { otherLang, ui, type Lang } from '../i18n/ui';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   lang: Lang;
@@ -38,28 +39,91 @@ const links = [
       ))}
     </ul>
   </nav>
-  <a class="action" href={getRelativeLocaleUrl(other, alternatePath)} lang={other} hreflang={other}>
+  <a
+    class="action language"
+    href={getRelativeLocaleUrl(other, alternatePath)}
+    lang={other}
+    hreflang={other}
+  >
     {ui[other].languageName}
   </a>
+  <ThemeToggle lang={lang} />
 </header>
 
 <style>
   @layer components {
-    header,
-    ul {
+    /* Two rows on small screens, with the navigation in the second one. */
+    header {
       display: flex;
       flex-wrap: wrap;
-      column-gap: 1.5rem;
+      align-items: center;
+      gap: var(--space-xs);
+      /* Tab order follows the rows where supported, and the desktop order elsewhere. */
+      reading-flow: flex-visual;
+      font-size: var(--text-label-lg);
+      line-height: 1.4;
+    }
+
+    nav {
+      order: 1;
+      flex-basis: 100%;
+    }
+
+    .language {
+      margin-inline-start: auto;
     }
 
     ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-md);
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    [aria-current='page'] {
-      font-weight: 600;
+    a {
+      justify-content: center;
+      color: inherit;
+
+      &:not(:hover) {
+        text-decoration: none;
+      }
+
+      &[aria-current='page'] {
+        /* The top padding keeps the text level with the other links. */
+        padding-block-start: 2px;
+        border-block-end: 2px solid;
+        font-weight: 600;
+      }
+    }
+
+    /* The first row has no room for the theme switch here, so it joins the second. */
+    @media (width < 23rem) {
+      nav {
+        flex-basis: auto;
+      }
+
+      :global(.theme-toggle) {
+        order: 2;
+        margin-inline-start: auto;
+      }
+    }
+
+    @media (width >= 48rem) {
+      header {
+        column-gap: var(--space-md);
+      }
+
+      nav {
+        order: 0;
+        flex-basis: auto;
+        margin-inline-start: auto;
+      }
+
+      .language {
+        margin-inline-start: 0;
+      }
     }
   }
 </style>
