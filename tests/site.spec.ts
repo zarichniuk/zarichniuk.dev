@@ -4,18 +4,19 @@ import { globSync } from 'node:fs';
 
 const site = 'https://zarichniuk.dev';
 
-// Each page as [English path, Ukrainian path].
-const pairs = [
-  ['/', '/uk/'],
-  ['/experience/', '/uk/experience/'],
-  ['/blog/', '/uk/blog/'],
-] as const;
-
 // Every blog post is tested as soon as its file exists.
 const posts = globSync('{en,uk}/*.md', { cwd: 'src/content/blog' }).map((file) => {
   const [lang = '', slug = ''] = file.replace(/\.md$/, '').split('/');
   return { path: `${lang === 'uk' ? '/uk' : ''}/blog/${slug}/`, lang };
 });
+const hasBlog = posts.length > 0;
+
+// Each page as [English path, Ukrainian path].
+const pairs: [string, string][] = [
+  ['/', '/uk/'],
+  ['/experience/', '/uk/experience/'],
+];
+if (hasBlog) pairs.push(['/blog/', '/uk/blog/']);
 
 const pages = [
   ...pairs.flatMap(([en, uk]) => [
@@ -28,6 +29,13 @@ const notFound = [
   { path: '/missing/', lang: 'en', heading: 'Page not found' },
   { path: '/uk/missing/', lang: 'uk', heading: 'Сторінку не знайдено' },
 ];
+// Without posts, the blog doesn't exist.
+if (!hasBlog) {
+  notFound.push(
+    { path: '/blog/', lang: 'en', heading: 'Page not found' },
+    { path: '/uk/blog/', lang: 'uk', heading: 'Сторінку не знайдено' },
+  );
+}
 
 for (const { path, lang } of [...pages, ...notFound]) {
   test.describe(path, () => {
@@ -136,6 +144,20 @@ for (const path of ['/experience/', '/uk/experience/']) {
   });
 }
 
+test(`the blog is ${hasBlog ? 'linked and in the sitemap' : 'not mentioned without posts'}`, async ({
+  page,
+  request,
+}) => {
+  for (const { path } of [...pages, ...notFound]) {
+    await page.goto(path);
+    const links = await page.locator('header a[href$="/blog/"]').count();
+    expect(links > 0).toBe(hasBlog);
+    if (!hasBlog) await expect(page.locator('a[href*="/blog/"]')).toHaveCount(0);
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap.includes('/blog/')).toBe(hasBlog);
+});
+
 test('Ukrainian dates use full month names', async ({ page }) => {
   await page.goto('/uk/experience/');
   await expect(page.getByText('січень 2026 – дотепер')).toBeVisible();
@@ -179,8 +201,8 @@ for (const { system, other, name, back } of [
     expect(await background()).toBe(colors[other]);
 
     // The choice lasts for the visit, on every page.
-    await page.getByRole('link', { name: 'Blog', exact: true }).click();
-    await expect(page).toHaveURL('/blog/');
+    await page.getByRole('link', { name: 'Experience', exact: true }).click();
+    await expect(page).toHaveURL('/experience/');
     expect(await background()).toBe(colors[other]);
 
     // Back to the system theme, which the page then follows again.

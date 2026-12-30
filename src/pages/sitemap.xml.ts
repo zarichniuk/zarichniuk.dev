@@ -1,10 +1,10 @@
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { languages, type Lang } from '../i18n/ui';
-import { getAllPosts } from '../lib/content';
+import { getAllPosts, hasBlog } from '../lib/content';
 
 export async function GET() {
   const pages: { path: string; lang: Lang; translated: boolean }[] = [
-    ...['', 'experience/', 'blog/'].flatMap((path) =>
+    ...['', 'experience/', ...((await hasBlog()) ? ['blog/'] : [])].flatMap((path) =>
       languages.map((lang) => ({ path, lang, translated: true })),
     ),
     ...(await getAllPosts()).map(({ slug, lang, translated }) => ({

@@ -92,6 +92,9 @@ export async function getAllPosts(): Promise<Post[]> {
     .toSorted((a, b) => b.entry.data.date.getTime() - a.entry.data.date.getTime());
 }
 
+/** The blog has no pages and no links until the first post, in either language. */
+export const hasBlog = async () => (await getCollection('blog')).length > 0;
+
 /** One version of each post: in `lang` when it exists, otherwise the original. */
 export async function getPosts(lang: Lang): Promise<Post[]> {
   return (await getAllPosts()).filter((post) => post.lang === lang || !post.translated);
