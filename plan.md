@@ -2,7 +2,7 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Cloudflare is connected and deploys it. From the design (step 6), all pages are built, with `legacy.css` for outdated browsers. Next: Mykola checks old browsers, then the first post (step 7). Mykola approved the Ukrainian text and may still adjust it right before launch.
+**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Cloudflare is connected and deploys it to `zarichniuk.dev`. From the design (step 6), all pages are built, with `legacy.css` for outdated browsers. Next: Mykola checks old browsers, then the first post (step 7). Mykola approved the Ukrainian text and may still adjust it right before launch.
 
 _Last updated: 2026-12-30_
 
@@ -112,8 +112,8 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 
 - **Pages:** home (bio, short experience, latest posts, contacts), experience timeline, blog list, single post, 404. Each exists in both languages.
 - **Language switcher:** single link showing only the alternate language (`Українська` / `English`); opens the same page in the other language, or the blog list when a post has no translation.
-- **Deployment:** Cloudflare Workers Builds is connected to the GitHub repository. `main` goes live at `https://zarichniuk-dev.zarichniuk-dev.workers.dev`, and every other branch gets a preview at `https://<branch>-zarichniuk-dev.zarichniuk-dev.workers.dev`, linked from its pull request. Both are public but hidden from search engines. The build settings (`pnpm build`, preview builds on, no Cloudflare Access) live in the Cloudflare dashboard, not in this repository. The `zarichniuk.dev` domain is connected at launch.
-- **Domain:** `www.zarichniuk.dev` redirects to `zarichniuk.dev`.
+- **Deployment:** Cloudflare Workers Builds is connected to the GitHub repository. `main` goes live at `https://zarichniuk.dev`, set as a custom domain in `wrangler.jsonc`, and at `https://zarichniuk-dev.zarichniuk-dev.workers.dev`. Every other branch gets a preview at `https://<branch>-zarichniuk-dev.zarichniuk-dev.workers.dev`, linked from its pull request. The `workers.dev` addresses are public but hidden from search engines. The build settings (`pnpm build`, preview builds on, no Cloudflare Access) live in the Cloudflare dashboard, not in this repository.
+- **Domain:** `www.zarichniuk.dev` redirects to `zarichniuk.dev`. The redirect is a rule in the Cloudflare dashboard, still to be added.
 - **Content storage:** Markdown in Astro content collections with typed schemas, one file per language. No CMS or database.
 - **Images in posts:** Markdown images sit next to the post and become WebP. A caption needs `<figure>` around the image and `<figcaption>`, with empty lines around the Markdown. The JPEG or PNG fallback for outdated browsers is still to be added, with the first post that has an image.
 - **Icons:** Mykola's logo in `public/`: `favicon.svg` for modern browsers, light and dark, `favicon.ico` (16, 32 and 48 px) for old ones and `apple-touch-icon.png` for iPhones. Lines are thicker than in the original logo, to stay readable at 16 px. The `.ico` and `.png` were made once from the SVG with `sharp`, which Astro includes.
@@ -157,7 +157,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
    4. Blog list, blog post (italic, quotes, images, code colours) and 404 pages. Done.
    5. `legacy.css`. Built, and Mykola checks old browsers.
 7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.
-8. **Launch:** accessibility and performance review, Mykola's last look at the Ukrainian text, then connect the domain.
+8. **Launch:** accessibility and performance review, Mykola's last look at the Ukrainian text, and the `www` redirect. The domain is connected first.
 
 ### Starting the skeleton
 
@@ -201,3 +201,4 @@ None block the start.
 | 2026-12-30 | The contact note on the home page has the tinted box from the exported screen after all. This replaces the earlier decision and is the one exception to "no cards" |
 | 2026-12-30 | Text uses the full 720 px column instead of the 680 px in `DESIGN.md`, since its lines stay under 80 characters. Only small grey text is narrower, 640 px. A test checks the limit |
 | 2026-12-30 | The check for outdated browsers looks for `light-dark()` instead of `@layer`, so browsers that know only part of the modern CSS get `legacy.css` too. `legacy.js` is dropped, because nothing needs it. The column in `legacy.css` is narrower (672 px), since Georgia fits more characters in a line |
+| 2026-12-30 | The domain is connected before the first post is written. The blog stays hidden until then |

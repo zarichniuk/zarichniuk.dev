@@ -7,6 +7,11 @@
     "directory": "./dist/",
     "not_found_handling": "404-page",
   },
+  // Cloudflare creates the DNS record and the certificate for the domain.
+  "routes": [{ "pattern": "zarichniuk.dev", "custom_domain": true }],
+  // Adding a domain turns these off unless they are set.
+  "workers_dev": true,
+  "preview_urls": true,
   // Pull requests get a preview link. Previews need no settings of their own.
   "previews": {},
 }
