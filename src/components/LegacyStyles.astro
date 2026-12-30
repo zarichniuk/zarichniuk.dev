@@ -1,0 +1,14 @@
+---
+// Loads `legacy.css` in outdated browsers, Internet Explorer 11 included. `light-dark()`
+// is the newest feature the design can't do without, so a browser that has it gets the
+// modern styles and never downloads this file.
+//
+// `document.write` keeps the page from being drawn before the stylesheet arrives.
+// The script has to run in the oldest browsers: no `const`, arrow functions and so on.
+---
+
+<script is:inline>
+  if (!(window.CSS && CSS.supports && CSS.supports('color', 'light-dark(red, red)'))) {
+    document.write('<link rel="stylesheet" href="/legacy.css">');
+  }
+</script>
