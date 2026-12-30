@@ -18,6 +18,8 @@ const text = version === 'highlight' ? job.highlight : job.entry;
 if (!text) throw new Error(`Job "${job.entry.id}" has no home page version.`);
 
 const { Content } = await render(text);
+// The stack isn't Markdown, so its `code` is marked up here: every second part is code.
+const stackParts = stack.split('`');
 // The home page nests jobs under an "Experience" heading.
 const Heading = version === 'highlight' ? 'h3' : 'h2';
 ---
@@ -30,11 +32,12 @@ const Heading = version === 'highlight' ? 'h3' : 'h2';
     {end ? <time datetime={end}>{formatEnd(end, lang)}</time> : formatEnd(end, lang)}
     {details && ` · ${details}`}
   </p>
-  {text.data.summary && <p>{text.data.summary}</p>}
+  {text.data.summary && <p class="summary">{text.data.summary}</p>}
   <Content />
   {version === 'full' && (
-    <p>
-      <strong>{t.stack}:</strong> {stack}
+    <p class="meta stack">
+      <strong>{t.stack}:</strong>{' '}
+      {stackParts.map((part, index) => (index % 2 ? <code>{part}</code> : part))}
     </p>
   )}
 </article>
@@ -73,8 +76,17 @@ const Heading = version === 'highlight' ? 'h3' : 'h2';
       padding-inline-start: var(--space-md);
     }
 
-    article > :global(p) {
-      margin: 0;
+    article > :global(p:not([class])) {
+      margin: var(--space-xs) 0 0;
+    }
+
+    .stack {
+      margin-block-start: var(--space-xs);
+
+      strong {
+        color: var(--text);
+        font-weight: 600;
+      }
     }
   }
 </style>

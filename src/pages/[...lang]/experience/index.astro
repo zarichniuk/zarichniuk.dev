@@ -38,8 +38,17 @@ const title = page.data.title ?? t.experience;
 
 <style>
   @layer components {
-    .entries {
-      margin-block-start: var(--space-xxl);
+    .entries,
+    section {
+      margin-block-start: var(--space-section);
+    }
+
+    h2 {
+      margin-block: 0 var(--space-sm);
+    }
+
+    section > :global(p) {
+      margin: 0;
     }
   }
 </style>
