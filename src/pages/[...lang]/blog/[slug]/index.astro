@@ -60,10 +60,6 @@ const blog = getRelativeLocaleUrl(lang, 'blog/');
 
 <style>
   @layer components {
-    article {
-      max-inline-size: var(--measure);
-    }
-
     .action {
       font-size: var(--text-label-md);
     }
@@ -145,6 +141,7 @@ const blog = getRelativeLocaleUrl(lang, 'blog/');
       }
 
       :global(figcaption) {
+        max-inline-size: var(--column-small-text);
         color: var(--text-quiet);
         font-size: var(--text-label-md);
         line-height: 1.5;

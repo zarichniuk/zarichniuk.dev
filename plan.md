@@ -197,3 +197,4 @@ None block the start.
 | 2026-12-30 | The contact note on the home page has no box around it, following the "no cards" rule in `DESIGN.md` rather than the exported screen |
 | 2026-12-30 | The blog stays unreachable until the first post exists. The GitHub link is removed from the site |
 | 2026-12-30 | The contact note on the home page has the tinted box from the exported screen after all. This replaces the earlier decision and is the one exception to "no cards" |
+| 2026-12-30 | Text uses the full 720 px column instead of the 680 px in `DESIGN.md`, since its lines stay under 80 characters. Only small grey text is narrower, 640 px. A test checks the limit |
