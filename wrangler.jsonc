@@ -7,4 +7,6 @@
     "directory": "./dist/",
     "not_found_handling": "404-page",
   },
+  // Pull requests get a preview link. Previews need no settings of their own.
+  "previews": {},
 }
