@@ -2,7 +2,7 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** the skeleton (step 5) works locally on the `skeleton` branch: every page in both languages with plain styling, tests and CI. Next: Mykola's review, the pull request and the Cloudflare connection, then build the pages from the design (step 6). The Ukrainian text in `drafts/` still needs Mykola's approval before it is published.
+**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Next: connect Cloudflare for a preview deploy, then build the pages from the design (step 6). Mykola approved the Ukrainian text and may still adjust it right before launch.
 
 _Last updated: 2026-12-30_
 
@@ -14,7 +14,7 @@ _Last updated: 2026-12-30_
 | Audience | Two audiences: the home page speaks to business owners looking for engineering help (plain language, practical business value, minimal jargon); the detailed experience page speaks to recruiters and hiring teams (roles, technical scope, stack) |
 | Name | "Mykola Zarichniuk" in English and as the git author, "Микола Зарічнюк" in Ukrainian |
 | Content | Short bio, work experience, blog |
-| Experience | The home page shows the three latest assignments written for business owners (what the product is, what I am responsible for, and why it matters to the business), then a link to the detailed experience timeline page covering every job for recruiters |
+| Experience | The home page shows the three latest assignments written for business owners (what the product is, what I am responsible for, and why it matters to the business), then a link to the detailed experience timeline page covering every job for recruiters. Both pages list jobs by start date, newest first: NorthGRC, Enverus, Sezam4Mam, then the rest |
 | Blog | At `/blog/`. The article about Mykola's path is the first post and is linked from the bio. Other stories are separate posts |
 | Work details | No client names or internal employer metrics anywhere. Remote roles note "B2B contract" alongside "remote". On the home page, the three latest assignments are written in plain, non-technical language for business owners. On the detailed experience page, each job shows the position, technical duties and stack for recruiters. The Blue Yonder data grid story becomes a technical blog post later |
 | CV | No download. Available on request by email |
@@ -68,8 +68,8 @@ Source facts from the CV:
 | Period | Role | Company |
 | --- | --- | --- |
 | Jan 2026 – present | Lead Front-End Engineer / Front-End Architect | NorthGRC |
-| Nov 2024 – present | Full-Stack Engineer & Architect (Sole Developer, side project) | Sezam4Mam |
 | Dec 2024 – Dec 2025 | Senior Full-Stack Developer | Enverus |
+| Nov 2024 – present | Full-Stack Engineer & Architect (Sole Developer, side project) | Sezam4Mam |
 | Dec 2023 – Dec 2024 | Senior Front-End Developer | Blue Yonder |
 | Aug 2021 – Dec 2023 | Senior Front-End Developer | HireVue |
 | Oct 2020 – Aug 2021 | Senior Front-End Developer | Blue Yonder |
@@ -142,10 +142,10 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 2. **Repository:** `git init`, `.gitignore`, create the GitHub repo under the personal account, first push.
 3. **Content:** write the bio and experience in English, then Ukrainian — business-owner-friendly copy for the home page, recruiter-friendly copy for the detailed experience page. In progress.
 4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`. Done, exported to `drafts/design/`.
-5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. Built locally. The pull request and the preview deploy remain.
+5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. Done except for the preview deploy.
 6. **Build:** implement the pages from the design in `drafts/design/`, then `legacy.css`. Mykola checks old browsers.
 7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.
-8. **Launch:** accessibility, performance and translation review, then connect the domain.
+8. **Launch:** accessibility and performance review, Mykola's last look at the Ukrainian text, then connect the domain.
 
 ### Starting the skeleton
 
@@ -160,7 +160,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 
 None block the start.
 
-**Needed from Mykola, not blocking the start:** approval of the Ukrainian text, and `mykola@zarichniuk.dev` added to the GitHub account.
+**GitHub email settings:** "Keep my email addresses private" stays on, so that GitHub doesn't write the personal address into rebased commits. "Block command line pushes that expose my email" stays off, because it also blocks pushes with `mykola@zarichniuk.dev`, which is meant to be public.
 
 ## 8. Decision log
 
@@ -181,3 +181,4 @@ None block the start.
 | 2026-12-30 | Design phase finished. The Stitch export is saved in `drafts/design/`, with its differences from this plan listed in the `README.md` there |
 | 2026-12-30 | pnpm is the package manager. Skeleton built locally |
 | 2026-12-30 | Rebase only: no merge commits and no squashing, enforced on GitHub |
+| 2026-12-30 | Ukrainian texts and interface labels approved, with a last look before launch. Sezam4Mam comes third, after Enverus, on the home and experience pages |

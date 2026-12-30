@@ -107,10 +107,16 @@ test('Ukrainian dates use full month names', async ({ page }) => {
   await expect(page.getByText('січень 2026 – дотепер')).toBeVisible();
 });
 
-test('the home page shows three jobs', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('article')).toHaveCount(3);
-});
+for (const path of ['/', '/uk/', '/experience/', '/uk/experience/']) {
+  test(`${path} starts with NorthGRC, Enverus and Sezam4Mam`, async ({ page }) => {
+    await page.goto(path);
+    const jobs = page.locator('article');
+    await expect(jobs).toHaveCount(path.endsWith('experience/') ? 12 : 3);
+    for (const [index, company] of ['NorthGRC', 'Enverus', 'Sezam4Mam'].entries()) {
+      await expect(jobs.nth(index)).toContainText(`${company} ·`);
+    }
+  });
+}
 
 test('the skip link is the first stop and leads to the content', async ({ page }) => {
   await page.goto('/');

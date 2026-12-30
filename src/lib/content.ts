@@ -49,10 +49,7 @@ export interface Job {
   highlight: CollectionEntry<'highlights'> | undefined;
 }
 
-const sortKey = ({ data }: CollectionEntry<'experience'>) =>
-  `${data.end ?? '9999-12'} ${data.start}`;
-
-/** All jobs: current ones first, then by end date, newest first. */
+/** All jobs, the most recently started first. */
 export async function getJobs(lang: Lang): Promise<Job[]> {
   const jobs = await getTranslated('experience', lang);
   const translations = await getTranslated('experience', otherLang(lang));
@@ -72,7 +69,7 @@ export async function getJobs(lang: Lang): Promise<Job[]> {
 
   return [...jobs]
     .map(([slug, entry]) => ({ entry, highlight: highlights.get(slug) }))
-    .toSorted((a, b) => sortKey(b.entry).localeCompare(sortKey(a.entry)));
+    .toSorted((a, b) => b.entry.data.start.localeCompare(a.entry.data.start));
 }
 
 export interface Post {
