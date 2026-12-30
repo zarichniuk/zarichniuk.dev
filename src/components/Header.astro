@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { otherLang, ui, type Lang } from '../i18n/ui';
+import { hasBlog } from '../lib/content';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
@@ -25,7 +26,7 @@ const current = (href: string) => {
 };
 const links = [
   { href: getRelativeLocaleUrl(lang, 'experience/'), label: t.experience },
-  { href: getRelativeLocaleUrl(lang, 'blog/'), label: t.blog },
+  ...((await hasBlog()) ? [{ href: getRelativeLocaleUrl(lang, 'blog/'), label: t.blog }] : []),
 ];
 ---
 

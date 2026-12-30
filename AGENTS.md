@@ -25,7 +25,7 @@ These rules apply to every agent, including Claude Code and Antigravity. Read `p
 - The bio, experience and interface always exist in both languages. Blog posts may exist in one.
 - Mykola approves all Ukrainian text before it is published.
 - Describe jobs by role and general duties. Never publish client names or internal employer metrics.
-- The only public contacts are `mykola@zarichniuk.dev`, LinkedIn and GitHub. Never publish a phone number or another email.
+- The only public contacts are `mykola@zarichniuk.dev` and LinkedIn. Never publish a phone number or another email, and don't link to GitHub from the site.
 
 ## Git
 

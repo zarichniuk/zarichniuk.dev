@@ -15,10 +15,10 @@ _Last updated: 2026-12-30_
 | Name | "Mykola Zarichniuk" in English and as the git author, "Микола Зарічнюк" in Ukrainian |
 | Content | Short bio, work experience, blog |
 | Experience | The home page shows the three latest assignments written for business owners (what the product is, what I am responsible for, and why it matters to the business), then a link to the detailed experience timeline page covering every job for recruiters. Both pages list jobs by start date, newest first: NorthGRC, Enverus, Sezam4Mam, then the rest |
-| Blog | At `/blog/`. The article about Mykola's path is the first post and is linked from the bio. Other stories are separate posts |
+| Blog | At `/blog/`. It has no pages, links or sitemap entries until the first post exists, and then appears on its own. The article about Mykola's path is the first post and is linked from the bio. Other stories are separate posts |
 | Work details | No client names or internal employer metrics anywhere. Remote roles note "B2B contract" alongside "remote". On the home page, the three latest assignments are written in plain, non-technical language for business owners. On the detailed experience page, each job shows the position, technical duties and stack for recruiters. The Blue Yonder data grid story becomes a technical blog post later |
 | CV | No download. Available on request by email |
-| Public contacts | `mykola@zarichniuk.dev`, LinkedIn, GitHub. No phone number |
+| Public contacts | `mykola@zarichniuk.dev` and LinkedIn. No phone number and no GitHub link |
 | Languages | English and Ukrainian. Bio, experience and interface always exist in both |
 | Posts and languages | A post may be published in one language and translated later. Until then it is labelled with its language |
 | URLs | English at `/`, Ukrainian at `/uk/`, visible switcher, no automatic redirect |
@@ -195,3 +195,5 @@ None block the start.
 | 2026-12-30 | Cloudflare connected through Workers Builds, with public preview links and no Cloudflare Access |
 | 2026-12-30 | Design build split into five parts (step 6). In the theme switch, choosing the theme the system already uses clears the choice, so the site follows the system again |
 | 2026-12-30 | The contact note on the home page has no box around it, following the "no cards" rule in `DESIGN.md` rather than the exported screen |
+| 2026-12-30 | The blog stays unreachable until the first post exists. The GitHub link is removed from the site |
+| 2026-12-30 | The contact note on the home page has the tinted box from the exported screen after all. This replaces the earlier decision and is the one exception to "no cards" |
