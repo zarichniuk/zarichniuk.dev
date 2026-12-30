@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import JobEntry from '../../../components/JobEntry.astro';
+import { langPaths } from '../../../i18n/routes';
+import { ui, type Lang } from '../../../i18n/ui';
+import Base from '../../../layouts/Base.astro';
+import { getJobs, getPage } from '../../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const page = await getPage('experience', lang);
+const { Content: Intro } = await render(page);
+const { Content: Education } = await render(await getPage('education', lang));
+const jobs = await getJobs(lang);
+const title = page.data.title ?? t.experience;
+---
+
+<Base lang={lang} title={title} path="experience/">
+  <h1>{title}</h1>
+  <Intro />
+  {jobs.map((job) => (
+    <JobEntry lang={lang} job={job} version="full" />
+  ))}
+  <section>
+    <h2>{t.education}</h2>
+    <Education />
+  </section>
+</Base>

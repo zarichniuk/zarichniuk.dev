@@ -1,0 +1,59 @@
+---
+import { render } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import JobEntry from '../../components/JobEntry.astro';
+import PostList from '../../components/PostList.astro';
+import { langPaths } from '../../i18n/routes';
+import { ui, type Lang } from '../../i18n/ui';
+import Base from '../../layouts/Base.astro';
+import { getJobs, getPage, getPosts } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const home = await getPage('home', lang);
+const { Content: Bio } = await render(home);
+const { Content: Contact } = await render(await getPage('contact', lang));
+const jobs = (await getJobs(lang)).filter((job) => job.highlight);
+const posts = (await getPosts(lang)).slice(0, 3);
+---
+
+<Base lang={lang} description={home.data.tagline} path="">
+  <h1>{home.data.title}</h1>
+  <p>{home.data.tagline}</p>
+  <Bio />
+
+  <section>
+    <h2>{t.experience}</h2>
+    {jobs.map((job) => (
+      <JobEntry lang={lang} job={job} version="highlight" />
+    ))}
+    <p>
+      <a class="action" href={getRelativeLocaleUrl(lang, 'experience/')}>
+        {t.fullExperience} →
+      </a>
+    </p>
+  </section>
+
+  {posts.length > 0 && (
+    <section>
+      <h2>{t.blog}</h2>
+      <PostList lang={lang} posts={posts} heading="h3" />
+      <p>
+        <a class="action" href={getRelativeLocaleUrl(lang, 'blog/')}>
+          {t.allPosts} →
+        </a>
+      </p>
+    </section>
+  )}
+
+  <section>
+    <Contact />
+  </section>
+</Base>

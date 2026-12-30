@@ -1,0 +1,60 @@
+/*
+ * Plain skeleton styles. The design from drafts/design/ replaces them in step 6.
+ * Everything stays inside cascade layers: browsers without @layer skip it all.
+ */
+@layer normalize, base, components;
+
+@import 'normalize.css' layer(normalize);
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    background: Canvas;
+    color: CanvasText;
+    --column: 45rem;
+    --measure: 42.5rem;
+    --target: 2.75rem;
+  }
+
+  body {
+    max-inline-size: var(--column);
+    margin-inline: auto;
+    padding: 1.25rem;
+    font-family: system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  :where(p, li) {
+    max-inline-size: var(--measure);
+  }
+
+  :where(h1, h2, h3) {
+    line-height: 1.25;
+  }
+
+  :where(pre) {
+    overflow-x: auto;
+  }
+
+  :where(img) {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :focus-visible {
+    outline: 3px solid;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Links that stand alone, outside running text. */
+  .action {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    min-inline-size: var(--target);
+  }
+}

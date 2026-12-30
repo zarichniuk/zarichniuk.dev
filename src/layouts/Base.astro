@@ -1,0 +1,80 @@
+---
+// First, so that its @layer order comes before the styles of any component.
+import '../styles/global.css';
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { languages, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Left out on the home page, where the site name is the title. */
+  title?: string;
+  description?: string | undefined;
+  /** Path without the language prefix, such as "experience/". Left out on 404 pages. */
+  path?: string;
+  /** False for a post that exists in one language only. */
+  translated?: boolean;
+}
+
+const { lang, title, description, path, translated = true } = Astro.props;
+const { siteName, skipLink } = ui[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${siteName}` : siteName}</title>
+    {description && <meta name="description" content={description} />}
+    {path === undefined ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={getAbsoluteLocaleUrl(lang, path)} />
+    )}
+    {path !== undefined && translated && (
+      <>
+        {languages.map((code) => (
+          <link rel="alternate" hreflang={code} href={getAbsoluteLocaleUrl(code, path)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('en', path)} />
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#content">
+      {skipLink}
+    </a>
+    <Header
+      lang={lang}
+      currentPath={getRelativeLocaleUrl(lang, path)}
+      isPage={path !== undefined}
+      alternatePath={translated ? path : 'blog/'}
+    />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
+
+<style>
+  @layer components {
+    .skip-link {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-start: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: Canvas;
+
+      &:not(:focus) {
+        clip-path: inset(50%);
+      }
+    }
+
+    main:focus {
+      outline: none;
+    }
+  }
+</style>

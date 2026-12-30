@@ -1,0 +1,22 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ui, type Lang } from '../i18n/ui';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<Base lang={lang} title={t.notFoundTitle}>
+  <h1>{t.notFoundTitle}</h1>
+  <p>{t.notFoundText}</p>
+  <p>
+    <a class="action" href={getRelativeLocaleUrl(lang)}>
+      {t.goHome}
+    </a>
+  </p>
+</Base>

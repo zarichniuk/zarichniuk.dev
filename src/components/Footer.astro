@@ -1,0 +1,49 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { siteName, copyright } = ui[lang];
+
+const contacts = [
+  { href: 'mailto:mykola@zarichniuk.dev', label: 'mykola@zarichniuk.dev' },
+  { href: 'https://www.linkedin.com/in/mykola-zarichniuk-34389582', label: 'LinkedIn' },
+  { href: 'https://github.com/zarichniuk', label: 'GitHub' },
+];
+---
+
+<footer>
+  <ul role="list">
+    {contacts.map(({ href, label }) => (
+      <li>
+        <a class="action" href={href}>
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p>
+    © {new Date().getFullYear()} {siteName}. {copyright}
+  </p>
+</footer>
+
+<style>
+  @layer components {
+    footer {
+      margin-block-start: 4rem;
+      border-block-start: 1px solid;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+</style>

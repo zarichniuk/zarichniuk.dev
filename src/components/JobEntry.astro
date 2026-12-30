@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import type { Job } from '../lib/content';
+import { formatEnd, formatMonth } from '../lib/dates';
+
+interface Props {
+  lang: Lang;
+  job: Job;
+  /** "highlight" is the plain-language version for the home page. */
+  version: 'full' | 'highlight';
+}
+
+const { lang, job, version } = Astro.props;
+const t = ui[lang];
+const { company, role, start, end, details, concurrent, stack } = job.entry.data;
+const text = version === 'highlight' ? job.highlight : job.entry;
+if (!text) throw new Error(`Job "${job.entry.id}" has no home page version.`);
+
+const { Content } = await render(text);
+// The home page nests jobs under an "Experience" heading.
+const Heading = version === 'highlight' ? 'h3' : 'h2';
+---
+
+<article>
+  <Heading>{role}</Heading>
+  <p>
+    {company} · <time datetime={start}>{formatMonth(start, lang)}</time> –{' '}
+    {end ? <time datetime={end}>{formatEnd(end, lang)}</time> : formatEnd(end, lang)}
+    {details && ` · ${details}`}
+  </p>
+  {concurrent && <p>{t.concurrent}</p>}
+  {text.data.summary && <p>{text.data.summary}</p>}
+  <Content />
+  {version === 'full' && (
+    <p>
+      <strong>{t.stack}:</strong> {stack}
+    </p>
+  )}
+</article>

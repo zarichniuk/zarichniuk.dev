@@ -1,0 +1,7 @@
+.agents/
+.claude/
+pnpm-lock.yaml
+skills-lock.json
+
+# Written by hand, with their own line lengths
+/*.md

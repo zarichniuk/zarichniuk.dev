@@ -1,0 +1,161 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const site = 'https://zarichniuk.dev';
+
+// Each page as [English path, Ukrainian path].
+const pairs = [
+  ['/', '/uk/'],
+  ['/experience/', '/uk/experience/'],
+  ['/blog/', '/uk/blog/'],
+] as const;
+
+const pages = pairs.flatMap(([en, uk]) => [
+  { path: en, lang: 'en' },
+  { path: uk, lang: 'uk' },
+]);
+const notFound = [
+  { path: '/missing/', lang: 'en', heading: 'Page not found' },
+  { path: '/uk/missing/', lang: 'uk', heading: 'Сторінку не знайдено' },
+];
+
+for (const { path, lang } of [...pages, ...notFound]) {
+  test.describe(path, () => {
+    test('has one main heading and the right language', async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    });
+
+    for (const colorScheme of ['light', 'dark'] as const) {
+      test(`has no accessibility violations in the ${colorScheme} theme`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme });
+        await page.goto(path);
+        const { violations, passes } = await new AxeBuilder({ page })
+          // The AAA contrast rule, 7:1, is off by default. This goes before `withTags`,
+          // which it would otherwise reset.
+          .options({ rules: { 'color-contrast-enhanced': { enabled: true } } })
+          .withTags([
+            'wcag2a',
+            'wcag2aa',
+            'wcag2aaa',
+            'wcag21a',
+            'wcag21aa',
+            'wcag22aa',
+            'best-practice',
+          ])
+          .analyze();
+        expect(violations).toEqual([]);
+        expect(passes.map(({ id }) => id)).toContain('color-contrast-enhanced');
+      });
+    }
+
+    test('fits a 320 px screen', async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(0);
+    });
+  });
+}
+
+for (const [en, uk] of pairs) {
+  test(`${en} and ${uk} link to each other`, async ({ page }) => {
+    for (const path of [en, uk]) {
+      await page.goto(path);
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', site + path);
+      for (const [code, target] of [
+        ['en', en],
+        ['uk', uk],
+        ['x-default', en],
+      ]) {
+        await expect(page.locator(`link[hreflang="${code}"]`)).toHaveAttribute(
+          'href',
+          `${site}${target}`,
+        );
+      }
+    }
+
+    await page.goto(en);
+    await page.getByRole('link', { name: 'Українська' }).click();
+    await expect(page).toHaveURL(uk);
+    await page.getByRole('link', { name: 'English' }).click();
+    await expect(page).toHaveURL(en);
+  });
+}
+
+for (const { path, lang, heading } of notFound) {
+  test(`${path} is a 404 page in "${lang}"`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+  });
+}
+
+test('the experience page lists every job, newest first', async ({ page }) => {
+  await page.goto('/experience/');
+  const starts = page.locator('article time:first-of-type');
+  await expect(starts).toHaveCount(12);
+  await expect(starts.first()).toHaveText('Jan 2026');
+  await expect(starts.last()).toHaveText('Oct 2011');
+});
+
+test('Ukrainian dates use full month names', async ({ page }) => {
+  await page.goto('/uk/experience/');
+  await expect(page.getByText('січень 2026 – дотепер')).toBeVisible();
+});
+
+test('the home page shows three jobs', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('article')).toHaveCount(3);
+});
+
+test('the skip link is the first stop and leads to the content', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skipLink = page.getByRole('link', { name: 'Skip to main content' });
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+});
+
+test('components override the base styles, which override normalize.css', async ({ page }) => {
+  await page.goto('/');
+  // Layers get their priority from the order in which they first appear.
+  const layers = await page.evaluate(() => {
+    const names = [...document.styleSheets].flatMap((sheet) =>
+      [...sheet.cssRules].flatMap((rule) => {
+        if (rule instanceof CSSLayerStatementRule) return [...rule.nameList];
+        return rule instanceof CSSLayerBlockRule ? [rule.name] : ['(no layer)'];
+      }),
+    );
+    return [...new Set(names)];
+  });
+  expect(layers).toEqual(['normalize', 'base', 'components']);
+});
+
+test('pages load without scripts, errors or other sites', async ({ page, baseURL }) => {
+  const problems: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') problems.push(message.text());
+  });
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script' || !request.url().startsWith(`${baseURL}/`)) {
+      problems.push(request.url());
+    }
+  });
+  for (const { path } of pages) await page.goto(path);
+  expect(problems).toEqual([]);
+});
+
+test('security and cache headers are set', async ({ request }) => {
+  const page = await request.get('/');
+  expect(page.headers()['content-security-policy']).toContain("default-src 'none'");
+  expect(page.headers()['x-content-type-options']).toBe('nosniff');
+
+  const stylesheet = /\/_astro\/[^"]+\.css/.exec(await page.text())?.[0] ?? '';
+  const css = await request.get(stylesheet);
+  expect(css.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+});

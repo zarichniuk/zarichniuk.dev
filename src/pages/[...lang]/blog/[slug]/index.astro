@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { langParam } from '../../../../i18n/routes';
+import { ui } from '../../../../i18n/ui';
+import Base from '../../../../layouts/Base.astro';
+import { getAllPosts, type Post } from '../../../../lib/content';
+import { formatDate, isoDate } from '../../../../lib/dates';
+
+export async function getStaticPaths() {
+  return (await getAllPosts()).map((post) => ({
+    params: { lang: langParam(post.lang), slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { slug, lang, translated, entry } = Astro.props.post;
+const { title, date, summary } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={summary}
+  path={`blog/${slug}/`}
+  translated={translated}
+>
+  <article>
+    <h1>{title}</h1>
+    <p>
+      <time datetime={isoDate(date)}>{formatDate(date, lang)}</time>
+    </p>
+    <Content />
+  </article>
+  <p>
+    <a class="action" href={getRelativeLocaleUrl(lang, 'blog/')}>
+      ← {ui[lang].backToBlog}
+    </a>
+  </p>
+</Base>

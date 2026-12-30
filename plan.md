@@ -2,7 +2,7 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** the design is finished and exported to `drafts/design/` (step 4). Next: skeleton (step 5), then build the pages from the design (step 6). The Ukrainian text in `drafts/` still needs Mykola's approval before it is published.
+**Status:** the skeleton (step 5) works locally on the `skeleton` branch: every page in both languages with plain styling, tests and CI. Next: Mykola's review, the pull request and the Cloudflare connection, then build the pages from the design (step 6). The Ukrainian text in `drafts/` still needs Mykola's approval before it is published.
 
 _Last updated: 2026-12-30_
 
@@ -23,6 +23,7 @@ _Last updated: 2026-12-30_
 | Posts and languages | A post may be published in one language and translated later. Until then it is labelled with its language |
 | URLs | English at `/`, Ukrainian at `/uk/`, visible switcher, no automatic redirect |
 | Stack | Astro + TypeScript |
+| Package manager | pnpm, pinned in `package.json` and `mise.toml` |
 | Hosting | Cloudflare |
 | Domain | `zarichniuk.dev`, bought through Cloudflare, DNS in the same account |
 | Repository | Public GitHub repo `zarichniuk.dev` under the personal account `zarichniuk`. CV PDF and drafts stay out of it |
@@ -37,7 +38,8 @@ _Last updated: 2026-12-30_
 | Dependencies | **Every package must be confirmed by Mykola before it is added**, and everything that ends up in the bundle is strictly reviewed |
 | Accessibility | WCAG 2.2 level AAA |
 | Extras | Cloudflare Web Analytics only. No contact form, comments, newsletter or RSS |
-| Delivery | Pull requests run type checks, lint, build, Playwright and accessibility tests, and get a preview link. Merging to `main` publishes. GitHub Actions checks, Cloudflare deploys |
+| Delivery | Pull requests run type checks, lint, build, Playwright and accessibility tests, and get a preview link. Updating `main` publishes. GitHub Actions checks, Cloudflare deploys |
+| Git history | Linear, rebase only. The GitHub repository allows only "Rebase and merge", and a ruleset blocks merge commits on every branch |
 | Commits and license | Commits use `mykola@zarichniuk.dev`. Root `LICENSE` is a plain standard MIT License (for GitHub detection), while `README.md` notes that MIT covers source code and text/photos are all rights reserved. Footer line (year rendered at build time): EN `© 2026 Mykola Zarichniuk. Code: MIT License. Text and photos: all rights reserved.` / UK `© 2026 Микола Зарічнюк. Код: ліцензія MIT. Тексти й фото: усі права захищено.` |
 | Version 1 | Bio, experience and one finished post, "How I learned programming". No fixed deadline |
 
@@ -48,7 +50,7 @@ _Last updated: 2026-12-30_
 - The `grill-me` and `grilling` skills in `.agents/skills/`, linked from `.claude/skills/` and pinned in `skills-lock.json`.
 - The Modern Web Guidance plugin, enabled for Claude Code in `.claude/settings.json` and installed in Antigravity.
 - The finished design, exported from Stitch to `drafts/design/`: `DESIGN.md`, HTML and light and dark screenshots of all eight screens, component samples and the portrait. It is ignored by git because it contains draft text, so it exists only on Mykola's computer.
-- No code yet.
+- The Astro skeleton: all pages in both languages, content collections, the bundle review, Playwright and accessibility tests, and the GitHub Actions workflow. Not included yet: the design, the theme switch, the portrait, `legacy.css`, social preview images and `Person` structured data.
 
 ## 3. Content
 
@@ -99,6 +101,8 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 7. **The repo is public**, so its full history is too. The CV PDF and drafts go into `.gitignore` before the first commit.
 8. **Internet Explorer 11 limits the CSS and scripts.** It ignores CSS custom properties, modern grid, `prefers-color-scheme`, WOFF2 fonts, WebP and AVIF images, and `type="module"` scripts, which is how Astro ships its scripts. `normalize.css` 8.0.1 supports IE 10+, and Astro's default scoped styles use attribute selectors, which IE 11 understands.
 9. **[Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) is an official Chrome team skill** with guides on current web practices. By default it uses features that are widely available in browsers and adds fallbacks for newer ones. IE 11 is outside that scope, so the support for it is our own. The skill is a development tool, runs the latest version from npm when used, and adds nothing to the bundle.
+10. **The Content-Security-Policy in `public/_headers` blocks inline styles and all scripts.** Astro's code highlighting (Shiki) writes inline `style` attributes, so code blocks need class-based colours before the first technical post. The theme switch, `legacy.js` and Cloudflare Web Analytics each need their own `script-src` permission.
+11. **pnpm blocks install scripts and very new releases by default.** The scripts of `esbuild` and `workerd` stay blocked, since both work without them. pnpm chose Astro 7.5.4 because 7.5.5 was one day old.
 
 ## 5. Approach
 
@@ -113,7 +117,7 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 - **Modern CSS:** all of it, `normalize.css` included, sits in CSS cascade layers (`@layer`), with design tokens from `DESIGN.md` as custom properties and Astro scoped styles per component. Single centered reading column (~720–760 px max width, 320 px min width). Browsers without `@layer` skip it completely, so half-supported modern styles never break a page.
 - **Outdated browsers:** a tiny script in the page head checks for `@layer` support. Where it is missing, it loads `legacy.css` (`normalize.css` plus a simple light-theme layout) and, only if needed, `legacy.js`. Modern browsers never download these files. The HTML is the same for everyone, and images have a JPEG or PNG fallback.
 - **Without JavaScript:** all text, images, links, the visible two-row mobile header and the language switcher still work. The 2-state theme switch appears only where its script runs, storing manual overrides in `sessionStorage`.
-- **Bundle review:** a small script of our own fails CI when the built site contains code from a package that isn't on the approved list. The current list for the bundle is `normalize.css` only.
+- **Bundle review:** a small Astro integration of our own (`scripts/bundle-review.mjs`) fails the build when the built site contains code from a package that isn't on the approved list. The current list for the bundle is `normalize.css` only.
 - **Fonts:** self-hosted through Astro's built-in fonts API, no package. One self-hosted family (Source Serif 4, from the Stitch design) for headings, body and UI, paired with the system monospace stack for code; must support Ukrainian Cyrillic, including ґ, є, і and ї.
 
 ### Confirmed packages
@@ -138,14 +142,14 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 2. **Repository:** `git init`, `.gitignore`, create the GitHub repo under the personal account, first push.
 3. **Content:** write the bio and experience in English, then Ukrainian — business-owner-friendly copy for the home page, recruiter-friendly copy for the detailed experience page. In progress.
 4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`. Done, exported to `drafts/design/`.
-5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. This doesn't depend on the design and can run alongside steps 3 and 4.
+5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. Built locally. The pull request and the preview deploy remain.
 6. **Build:** implement the pages from the design in `drafts/design/`, then `legacy.css`. Mykola checks old browsers.
 7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.
 8. **Launch:** accessibility, performance and translation review, then connect the domain.
 
 ### Starting the skeleton
 
-- Work on a new branch, `skeleton`, and merge through a pull request.
+- Work on a new branch, `skeleton`, and finish it with a rebased pull request.
 - Install only the packages listed in section 5. Anything else needs Mykola's confirmation first.
 - Use the approved texts from `drafts/bio-and-experience-home.md` (home page) and `drafts/experience-full-technical.md` (detailed technical experience page). The `drafts/` folder is ignored by git and exists only on Mykola's computer. It also holds the Stitch brief and the interview questions.
 - Build every page in both languages with plain styling. The design is applied in step 6, from `drafts/design/`.
@@ -175,3 +179,5 @@ None block the start.
 | 2026-12-30 | Added Sezam4Mam (concurrent side project, Nov 2024 – present) to experience and kept the home page to three entries (NorthGRC, Sezam4Mam, Enverus) so it stays concise; Blue Yonder remains on the detailed experience page |
 | 2026-12-30 | Settled footer copyright/license wording (EN & UK, build-time year) and kept root `LICENSE` as plain MIT with the code-vs-content scope note in `README.md` |
 | 2026-12-30 | Design phase finished. The Stitch export is saved in `drafts/design/`, with its differences from this plan listed in the `README.md` there |
+| 2026-12-30 | pnpm is the package manager. Skeleton built locally |
+| 2026-12-30 | Rebase only: no merge commits and no squashing, enforced on GitHub |

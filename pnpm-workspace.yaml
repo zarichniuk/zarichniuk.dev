@@ -1,0 +1,5 @@
+# Install scripts are blocked by default. These two only verify a binary that
+# is already installed, so they stay blocked.
+allowBuilds:
+  esbuild: false
+  workerd: false

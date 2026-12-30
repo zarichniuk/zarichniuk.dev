@@ -1,0 +1,65 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { otherLang, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+  /** False on 404 pages, which are not in the navigation. */
+  isPage: boolean;
+  /** Where the language link leads, without the language prefix. */
+  alternatePath: string | undefined;
+}
+
+const { lang, currentPath, isPage, alternatePath } = Astro.props;
+const t = ui[lang];
+const other = otherLang(lang);
+
+const current = (href: string) => (isPage && href === currentPath ? 'page' : undefined);
+const home = getRelativeLocaleUrl(lang);
+const links = [
+  { href: getRelativeLocaleUrl(lang, 'experience/'), label: t.experience },
+  { href: getRelativeLocaleUrl(lang, 'blog/'), label: t.blog },
+];
+---
+
+<header>
+  <a class="action" href={home} aria-current={current(home)}>
+    {t.siteName}
+  </a>
+  <nav aria-label={t.primaryNav}>
+    <ul role="list">
+      {links.map(({ href, label }) => (
+        <li>
+          <a class="action" href={href} aria-current={current(href)}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <a class="action" href={getRelativeLocaleUrl(other, alternatePath)} lang={other} hreflang={other}>
+    {ui[other].languageName}
+  </a>
+</header>
+
+<style>
+  @layer components {
+    header,
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.5rem;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    [aria-current='page'] {
+      font-weight: 600;
+    }
+  }
+</style>

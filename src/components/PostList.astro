@@ -1,0 +1,38 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ui, type Lang } from '../i18n/ui';
+import type { Post } from '../lib/content';
+import { formatDate, isoDate } from '../lib/dates';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+  heading: 'h2' | 'h3';
+}
+
+const { lang, posts, heading: Heading } = Astro.props;
+---
+
+{posts.map((post) => {
+  const { title, date, summary } = post.entry.data;
+  // A post that isn't translated keeps its own language here.
+  const postLang = post.lang === lang ? undefined : post.lang;
+  return (
+    <article>
+      <Heading>
+        <a
+          href={getRelativeLocaleUrl(post.lang, `blog/${post.slug}/`)}
+          lang={postLang}
+          hreflang={postLang}
+        >
+          {title}
+        </a>
+      </Heading>
+      <p>
+        <time datetime={isoDate(date)}>{formatDate(date, lang)}</time>
+        {postLang && ` · ${ui[lang].onlyInOtherLanguage}`}
+      </p>
+      <p lang={postLang}>{summary}</p>
+    </article>
+  );
+})}

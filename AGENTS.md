@@ -6,6 +6,7 @@ These rules apply to every agent, including Claude Code and Antigravity. Read `p
 
 ## Packages
 
+- Use pnpm, never npm or Yarn. `pnpm check` runs everything CI runs.
 - Never add a package without Mykola's confirmation. This covers runtime and development packages. The confirmed list is in `plan.md`, section 5.
 - When suggesting a package, say what it does, what it depends on, and whether its code reaches visitors.
 - Strictly review everything that ends up in the built bundle. `normalize.css` is the only package approved to be there.
@@ -29,7 +30,9 @@ These rules apply to every agent, including Claude Code and Antigravity. Read `p
 ## Git
 
 - The repository is public. Never commit the CV, anything in `drafts/`, or secrets.
-- Work on a branch and merge through a pull request.
+- Work on a branch and open a pull request.
+- Rebase only: never create a merge commit, and never squash. Update a branch with `git rebase origin/main`, and finish a pull request with "Rebase and merge" (`gh pr merge --rebase`). GitHub refuses anything else.
+- In a new clone, run `git config pull.rebase true` and `git config merge.ff only`.
 - Commit as `Mykola Zarichniuk <mykola@zarichniuk.dev>`. Use the GitHub account `zarichniuk`, and check which account is active before using `gh`.
 
 ## Skills
