@@ -102,6 +102,20 @@ test('the experience page lists every job, newest first', async ({ page }) => {
   await expect(starts.last()).toHaveText('Oct 2011');
 });
 
+for (const path of ['/experience/', '/uk/experience/']) {
+  test(`${path} shows a single duty as a paragraph, not a list`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('article ul').first()).toBeVisible();
+    await expect(page.locator('article li:only-child')).toHaveCount(0);
+  });
+
+  test(`${path} shows code as code, without backticks`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole('main')).not.toContainText('`');
+    await expect(page.locator('.stack code')).toHaveText(['postMessage', 'postMessage']);
+  });
+}
+
 test('Ukrainian dates use full month names', async ({ page }) => {
   await page.goto('/uk/experience/');
   await expect(page.getByText('січень 2026 – дотепер')).toBeVisible();

@@ -2,7 +2,7 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Cloudflare is connected and deploys it. From the design (step 6), the shared foundation and the home page are built. Next: the experience page. Mykola approved the Ukrainian text and may still adjust it right before launch.
+**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Cloudflare is connected and deploys it. From the design (step 6), the shared foundation, the home page and the experience page are built. Next: the blog and 404 pages. Mykola approved the Ukrainian text and may still adjust it right before launch.
 
 _Last updated: 2026-12-30_
 
@@ -52,7 +52,7 @@ _Last updated: 2026-12-30_
 - The finished design, exported from Stitch to `drafts/design/`: `DESIGN.md`, HTML and light and dark screenshots of all eight screens, component samples and the portrait. It is ignored by git because it contains draft text, so it exists only on Mykola's computer.
 - The Astro skeleton: all pages in both languages, content collections, the bundle review, Playwright and accessibility tests, and the GitHub Actions workflow.
 - The design foundation: colours and sizes as custom properties in `src/styles/global.css`, Source Serif 4, the header, the footer and the theme switch.
-- The home page layout, with the portrait and the job and post entries, which the experience and blog pages share. Not included yet: the layouts of the other pages, the link from the bio to the first post, `legacy.css`, social preview images and `Person` structured data.
+- The home page, with the portrait and the job and post entries, and the experience page. Not included yet: the layouts of the blog and 404 pages, the link from the bio to the first post, `legacy.css`, social preview images and `Person` structured data.
 
 ## 3. Content
 
@@ -150,7 +150,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 6. **Build:** implement the pages from the design in `drafts/design/`, in parts:
    1. Foundation: colours, typeface, text sizes, header, footer, skip link and theme switch. Done.
    2. Home page, with the portrait and the job and post entries. Done.
-   3. Experience page.
+   3. Experience page. Done.
    4. Blog list, blog post (italic, quotes, images, code colours) and 404 pages.
    5. `legacy.css` and `legacy.js`. Mykola checks old browsers.
 7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.

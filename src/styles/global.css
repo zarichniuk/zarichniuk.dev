@@ -27,6 +27,9 @@
     --on-accent: light-dark(#fafaf7, #151816);
     --hairline: light-dark(#d5d5cb, #3a423d);
 
+    /* Code uses the visitor's own monospace font. */
+    --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
     /* Text sizes. The larger screen sizes are below. */
     --text-headline-lg: 2.125rem;
     --text-headline-md: 1.625rem;
@@ -119,6 +122,17 @@
     &:hover {
       text-decoration-thickness: 2px;
     }
+  }
+
+  :where(code, pre) {
+    font-family: var(--font-mono);
+  }
+
+  :where(:not(pre) > code) {
+    padding-inline: 0.25em;
+    border-radius: var(--radius-sm);
+    background: var(--surface-tinted);
+    font-size: 0.875em;
   }
 
   :where(pre) {
