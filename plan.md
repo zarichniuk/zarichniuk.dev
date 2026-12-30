@@ -2,20 +2,21 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** bio and experience texts are approved and the Stitch brief is written. Next: design (step 4) and skeleton (step 5).
+**Status:** redesigning site copy by audience (business-owner-friendly home page, recruiter-friendly detailed experience page). Next: approve updated texts, align the Stitch brief if needed, then design (step 4) and skeleton (step 5).
 
-_Last updated: 2026-12-28_
+_Last updated: 2026-12-30_
 
 ## 1. Decided
 
 | Topic | Decision |
 | --- | --- |
 | Goal | Professional profile first: experience leads, the blog adds personality |
+| Audience | Two audiences: the home page speaks to business owners looking for engineering help (plain language, practical business value, minimal jargon); the detailed experience page speaks to recruiters and hiring teams (roles, technical scope, stack) |
 | Name | "Mykola Zarichniuk" in English and as the git author, "Микола Зарічнюк" in Ukrainian |
 | Content | Short bio, work experience, blog |
-| Experience | The home page shows the three latest jobs with role and duties, then a "Prior experience" / "Попередній досвід" link to a timeline page covering every job |
+| Experience | The home page shows the three latest assignments written for business owners (what the product is, what I am responsible for, and why it matters to the business), then a link to the detailed experience timeline page covering every job for recruiters |
 | Blog | At `/blog/`. The article about Mykola's path is the first post and is linked from the bio. Other stories are separate posts |
-| Work details | Each job shows the position and a general description of duties and responsibilities. No client names or employer metrics. The Blue Yonder data grid story becomes a technical blog post later |
+| Work details | No client names or internal employer metrics anywhere. Remote roles note "B2B contract" alongside "remote". On the home page, the three latest assignments are written in plain, non-technical language for business owners. On the detailed experience page, each job shows the position, technical duties and stack for recruiters. The Blue Yonder data grid story becomes a technical blog post later |
 | CV | No download. Available on request by email |
 | Public contacts | `mykola@zarichniuk.dev`, LinkedIn, GitHub. No phone number |
 | Languages | English and Ukrainian. Bio, experience and interface always exist in both |
@@ -27,7 +28,7 @@ _Last updated: 2026-12-28_
 | Repository | Public GitHub repo `zarichniuk.dev` under the personal account `zarichniuk`. CV PDF and drafts stay out of it |
 | Design | Mykola designs in Google Stitch from a written brief, based on real text in both languages |
 | Design handoff | `DESIGN.md` plus mobile and desktop screens for home, experience timeline, blog list and single post |
-| Voice | First person, plain and friendly. Technology names stay in English. Claude drafts both languages, Mykola approves the Ukrainian line by line |
+| Voice | First person, plain and friendly for the bio and blog; concise lists of duties (not "I"-centric) for work experience. The home page avoids engineering jargon so business owners can read it easily; the detailed experience page keeps technical scope and technology names (in English) for recruiters. Agents draft both languages, Mykola approves the Ukrainian line by line |
 | Photo | One portrait on the home page, supplied by Mykola |
 | Look | Calm and text-focused. Light and dark themes follow the system, with a manual 2-state switch stored in `sessionStorage` |
 | Styling | Own CSS on top of `normalize.css`. No Tailwind or similar |
@@ -37,7 +38,7 @@ _Last updated: 2026-12-28_
 | Accessibility | WCAG 2.2 level AAA |
 | Extras | Cloudflare Web Analytics only. No contact form, comments, newsletter or RSS |
 | Delivery | Pull requests run type checks, lint, build, Playwright and accessibility tests, and get a preview link. Merging to `main` publishes. GitHub Actions checks, Cloudflare deploys |
-| Commits and license | Commits use `mykola@zarichniuk.dev`. Code is MIT; texts and photo are all rights reserved |
+| Commits and license | Commits use `mykola@zarichniuk.dev`. Root `LICENSE` is a plain standard MIT License (for GitHub detection), while `README.md` notes that MIT covers source code and text/photos are all rights reserved. Footer line (year rendered at build time): EN `© 2026 Mykola Zarichniuk. Code: MIT License. Text and photos: all rights reserved.` / UK `© 2026 Микола Зарічнюк. Код: ліцензія MIT. Тексти й фото: усі права захищено.` |
 | Version 1 | Bio, experience and one finished post, "How I learned programming". No fixed deadline |
 
 ## 2. What exists today
@@ -64,6 +65,7 @@ Source facts from the CV:
 | Period | Role | Company |
 | --- | --- | --- |
 | Jan 2026 – present | Lead Front-End Engineer / Front-End Architect | NorthGRC |
+| Nov 2024 – present | Full-Stack Engineer & Architect (Sole Developer, side project) | Sezam4Mam |
 | Dec 2024 – Dec 2025 | Senior Full-Stack Developer | Enverus |
 | Dec 2023 – Dec 2024 | Senior Front-End Developer | Blue Yonder |
 | Aug 2021 – Dec 2023 | Senior Front-End Developer | HireVue |
@@ -75,7 +77,7 @@ Source facts from the CV:
 | Sep 2013 – Feb 2015 | Front-End Developer, then Team Lead | RexSoft |
 | Oct 2011 – Sep 2013 | Freelance Web Developer | Self-employed |
 
-The CV is dense and keyword-heavy because it is written for recruiters and screening software. The site needs a shorter rewrite, not a copy.
+The CV is dense and keyword-heavy because it is written for recruiters and screening software. The site splits its copy by audience: the home page (bio and three latest assignments) is written for business owners in plain language focused on practical problems and business value, while the detailed experience page is a concise, recruiter-friendly technical breakdown of every role.
 
 ### Blog
 
@@ -133,7 +135,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 
 1. **Discovery:** finish the grill-me interview and record the answers here.
 2. **Repository:** `git init`, `.gitignore`, create the GitHub repo under the personal account, first push.
-3. **Content:** write the bio and experience in English, then Ukrainian. Done.
+3. **Content:** write the bio and experience in English, then Ukrainian — business-owner-friendly copy for the home page, recruiter-friendly copy for the detailed experience page. In progress.
 4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`.
 5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. This doesn't depend on the design and can run alongside steps 3 and 4.
 6. **Build:** implement the pages from the design, then `legacy.css`. Mykola checks old browsers.
@@ -144,7 +146,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 
 - Work on a new branch, `skeleton`, and merge through a pull request.
 - Install only the packages listed in section 5. Anything else needs Mykola's confirmation first.
-- Use the approved texts from `drafts/bio-and-experience.md`. The `drafts/` folder is ignored by git and exists only on Mykola's computer. It also holds the Stitch brief and the interview questions.
+- Use the approved texts from `drafts/bio-and-experience-home.md` (home page) and `drafts/experience-full-technical.md` (detailed technical experience page). The `drafts/` folder is ignored by git and exists only on Mykola's computer. It also holds the Stitch brief and the interview questions.
 - Build every page in both languages with plain styling. The design comes later from `DESIGN.md`.
 - Use the Modern Web Guidance skill for HTML, CSS and browser scripts.
 - Show the result locally first. Connecting Cloudflare needs Mykola to sign in.
@@ -168,3 +170,6 @@ None block the start.
 | 2026-12-28 | Bio and experience texts approved. The first post is written after the basic site is ready, before launch |
 | 2026-12-28 | The project is worked on with both Claude Code and Antigravity. Shared rules live in `AGENTS.md`, shared skills in `.agents/skills/` |
 | 2026-12-28 | Stitch brief refined via grill-me: dropped external reference sites; left palette and typeface open for Stitch variants (one self-hosted font + system monospace); locked single centered column (`320 px` min width), visible two-row mobile header, alternate-only language switch, 2-state theme toggle in `sessionStorage`, neutral portrait placeholder, typographic timeline, and minimal zero-JS blog rules |
+| 2026-12-29 | Redesigned content strategy by audience: home page (bio and three latest assignments) targets business owners in plain, jargon-free language; the detailed experience timeline page targets recruiters with technical duties and stack. Work experience entries use concise lists of duties instead of "I"-centric phrasing |
+| 2026-12-30 | Added Sezam4Mam (concurrent side project, Nov 2024 – present) to experience and kept the home page to three entries (NorthGRC, Sezam4Mam, Enverus) so it stays concise; Blue Yonder remains on the detailed experience page |
+| 2026-12-30 | Settled footer copyright/license wording (EN & UK, build-time year) and kept root `LICENSE` as plain MIT with the code-vs-content scope note in `README.md` |
