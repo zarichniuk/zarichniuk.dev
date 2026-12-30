@@ -313,15 +313,18 @@ for (const { path, name } of [
   });
 }
 
-test('pages load without script files, errors or other sites', async ({ page, baseURL }) => {
+test('pages load without script files, legacy styles, errors or other sites', async ({
+  page,
+  baseURL,
+}) => {
   const problems: string[] = [];
   page.on('console', (message) => {
     if (message.type() === 'error') problems.push(message.text());
   });
   page.on('request', (request) => {
-    if (request.resourceType() === 'script' || !request.url().startsWith(`${baseURL}/`)) {
-      problems.push(request.url());
-    }
+    const isOurs = request.url().startsWith(`${baseURL}/`);
+    const isLegacy = request.url().endsWith('/legacy.css');
+    if (request.resourceType() === 'script' || isLegacy || !isOurs) problems.push(request.url());
   });
   for (const { path } of pages) await page.goto(path);
   expect(problems).toEqual([]);
@@ -336,6 +339,14 @@ test('every icon in the page head exists', async ({ page, request }) => {
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toMatch(/^image\//);
   }
+});
+
+test('the stylesheet for outdated browsers exists', async ({ request }) => {
+  const response = await request.get('/legacy.css');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('text/css');
+  // Without normalize.css and our own styles, the file is not complete.
+  expect(await response.text()).toMatch(/normalize\.css v8[\s\S]*\.skip-link/);
 });
 
 test('security and cache headers are set', async ({ request }) => {

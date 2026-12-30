@@ -16,7 +16,7 @@ These rules apply to every agent, including Claude Code and Antigravity. Read `p
 - Write our own CSS on top of `normalize.css`. No Tailwind or similar.
 - Build with current web platform features and follow the Modern Web Guidance skill for HTML, CSS and browser scripts.
 - Browser support: features that are Baseline Widely available need no fallback. Newer ones need a graceful fallback.
-- Outdated browsers, including Internet Explorer 11, get separate `legacy.css` and `legacy.js` files, as described in `plan.md`. Never hold back the modern version for them.
+- Outdated browsers, including Internet Explorer 11, get a separate `legacy.css` file, as described in `plan.md`. Never hold back the modern version for them.
 - Mykola tests old browsers himself. Don't add automated tests for them.
 - Accessibility target: WCAG 2.2 AAA.
 

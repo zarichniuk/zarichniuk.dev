@@ -1,0 +1,452 @@
+/*
+ * A simple light version of the design for outdated browsers, down to Internet
+ * Explorer 11. `legacy.css.ts` puts normalize.css before it, and `LegacyStyles.astro`
+ * loads it. Modern browsers never do.
+ *
+ * Sizes and colours repeat `global.css` and the components, without custom properties,
+ * grid, `gap`, logical properties or anything else that Internet Explorer 11 lacks.
+ * A line it doesn't know is fine where the line before it is enough.
+ */
+
+/*
+ * Browsers from about 2022 to 2024 know cascade layers but not everything inside them.
+ * This cancels the modern styles there, since styles outside layers win.
+ */
+* {
+  all: revert;
+}
+
+html {
+  background: #fafaf7;
+  color: #1e211f;
+  color-scheme: light;
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Georgia is narrower than the site's typeface, so 80 characters need less width. */
+body {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  word-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2.125rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 4rem 0 1rem;
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+h3 {
+  margin: 3rem 0 0.5rem;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+a {
+  color: #0b5345;
+}
+
+:focus {
+  outline: 3px solid #0b5345;
+  outline-offset: 3px;
+}
+
+/* Browsers that can tell show the outline for the keyboard only. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+main {
+  margin: 6rem 0;
+}
+
+main:focus {
+  outline: none;
+}
+
+code,
+pre {
+  font-family: Menlo, Consolas, monospace;
+}
+
+code {
+  padding: 0 0.25em;
+  border-radius: 0.25rem;
+  background: #f0f0ea;
+  font-size: 0.875em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Shared pieces */
+
+.action {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 2.75rem;
+  padding: 0.6rem 0;
+}
+
+.meta {
+  max-width: 37rem;
+  color: #464b47;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: -999rem;
+  padding: 1rem;
+  border-radius: 0.25rem;
+  background: #0b5345;
+  color: #fafaf7;
+  line-height: 1.4;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Header: two rows on small screens, with the navigation in the second one. */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  line-height: 1.4;
+}
+
+header a {
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+header a[aria-current] {
+  border-bottom: 2px solid;
+  font-weight: 600;
+}
+
+header ul,
+footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+header li,
+footer li {
+  display: inline-block;
+  margin-right: 1.5rem;
+}
+
+nav {
+  order: 1;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.language {
+  margin-left: auto;
+}
+
+/* Home page */
+
+.portrait {
+  display: block;
+  box-sizing: border-box;
+  width: 176px;
+  margin-bottom: 1.5rem;
+  border: 1px solid #d5d5cb;
+  border-radius: 0.5rem;
+}
+
+.bio h1 {
+  margin-bottom: 0.5rem;
+}
+
+.bio p {
+  margin: 0 0 2.75rem;
+}
+
+.bio p:last-child {
+  margin-bottom: 0;
+}
+
+.bio .tagline {
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+section {
+  margin-top: 6rem;
+}
+
+section h2 {
+  margin: 0 0 2rem;
+}
+
+.more {
+  margin: 2rem 0 0;
+}
+
+.contact {
+  padding: 1.5rem;
+  border: 1px solid #d5d5cb;
+  border-radius: 0.5rem;
+  background: #f0f0ea;
+}
+
+.contact p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.contact p + p {
+  margin-top: 1rem;
+  color: #464b47;
+  font-size: 1.0625rem;
+}
+
+/* Jobs and posts */
+
+h1 + .entries {
+  margin-top: 3rem;
+}
+
+p + .entries {
+  margin-top: 6rem;
+}
+
+.entries article + article {
+  margin-top: 4rem;
+}
+
+.entries h2,
+.entries h3 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.entries p {
+  margin: 0.5rem 0 0;
+}
+
+.entries .concurrent {
+  padding: 1.5rem;
+  border-left: 3px solid #d5d5cb;
+  background: #f0f0ea;
+}
+
+.concurrent .meta:first-child {
+  margin: 0 0 0.5rem;
+}
+
+.entries ul {
+  margin: 1rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.entries li + li {
+  margin-top: 0.5rem;
+}
+
+.entries .stack {
+  margin-top: 1rem;
+}
+
+.stack strong {
+  color: #1e211f;
+  font-weight: 600;
+}
+
+/* Blog post */
+
+.lead {
+  margin: 1.5rem 0 3rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.body p,
+.body ul,
+.body ol,
+.body pre,
+.body figure,
+.body blockquote {
+  margin: 0 0 2.75rem;
+}
+
+.body ul,
+.body ol {
+  padding-left: 1.5rem;
+}
+
+.body li + li {
+  margin-top: 0.5rem;
+}
+
+.body blockquote {
+  padding-left: 1.5rem;
+  border-left: 3px solid #d5d5cb;
+  font-style: italic;
+}
+
+.body blockquote p:last-child,
+.body figure p {
+  margin-bottom: 0;
+}
+
+.body img {
+  display: block;
+  box-sizing: border-box;
+  border: 1px solid #d5d5cb;
+  border-radius: 0.5rem;
+}
+
+.body figcaption {
+  max-width: 37rem;
+  margin-top: 0.5rem;
+  color: #464b47;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.body pre {
+  overflow-x: auto;
+  padding: 1.5rem;
+  border-radius: 0.25rem;
+  background: #f0f0ea;
+  font-size: 1rem;
+}
+
+.body pre code {
+  padding: 0;
+  font-size: inherit;
+}
+
+.end {
+  margin: 3rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid #d5d5cb;
+}
+
+/* Footer */
+
+footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid #d5d5cb;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+footer p {
+  max-width: 37rem;
+  margin: 1rem 0 0;
+  color: #464b47;
+}
+
+@media (min-width: 48rem) {
+  body {
+    max-width: 42rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    font-size: 1.25rem;
+  }
+
+  h1 {
+    font-size: 2.75rem;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+  }
+
+  h3,
+  .entries h2,
+  .entries h3 {
+    font-size: 1.5rem;
+  }
+
+  header,
+  .skip-link {
+    font-size: 1.125rem;
+  }
+
+  nav {
+    order: 0;
+    width: auto;
+    margin-top: 0;
+    margin-left: auto;
+  }
+
+  .language {
+    margin-left: 0;
+  }
+
+  /* The portrait comes first in the page and is shown on the right. */
+  .intro {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+
+  .intro picture {
+    flex: none;
+    margin-left: 2rem;
+  }
+
+  .bio {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  .bio p,
+  .body p,
+  .body ul,
+  .body ol,
+  .body pre,
+  .body figure,
+  .body blockquote {
+    margin-bottom: 3rem;
+  }
+
+  .bio .tagline,
+  .lead,
+  .contact p {
+    font-size: 1.5rem;
+  }
+
+  .contact {
+    padding: 2rem;
+  }
+}

@@ -4,6 +4,7 @@ import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import LegacyStyles from '../components/LegacyStyles.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import { languages, ui, type Lang } from '../i18n/ui';
 
@@ -35,6 +36,7 @@ const preload = subsets.map((subset) => ({ subset, style: 'normal' }));
     <style is:inline>
       @layer normalize, base, components;
     </style>
+    <LegacyStyles />
     <ThemeScript />
     <Font cssVariable="--font-serif" preload={preload} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
