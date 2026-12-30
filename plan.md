@@ -2,7 +2,7 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Next: connect Cloudflare for a preview deploy, then build the pages from the design (step 6). Mykola approved the Ukrainian text and may still adjust it right before launch.
+**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Cloudflare is connected and deploys it. Next: build the pages from the design (step 6). Mykola approved the Ukrainian text and may still adjust it right before launch.
 
 _Last updated: 2026-12-30_
 
@@ -108,6 +108,7 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 
 - **Pages:** home (bio, short experience, latest posts, contacts), experience timeline, blog list, single post, 404. Each exists in both languages.
 - **Language switcher:** single link showing only the alternate language (`Українська` / `English`); opens the same page in the other language, or the blog list when a post has no translation.
+- **Deployment:** Cloudflare Workers Builds is connected to the GitHub repository. `main` goes live at `https://zarichniuk-dev.zarichniuk-dev.workers.dev`, and every other branch gets a preview at `https://<branch>-zarichniuk-dev.zarichniuk-dev.workers.dev`, linked from its pull request. Both are public but hidden from search engines. The build settings (`pnpm build`, preview builds on, no Cloudflare Access) live in the Cloudflare dashboard, not in this repository. The `zarichniuk.dev` domain is connected at launch.
 - **Domain:** `www.zarichniuk.dev` redirects to `zarichniuk.dev`.
 - **Content storage:** Markdown in Astro content collections with typed schemas, one file per language. No CMS or database.
 - **Rendering:** fully static, with almost no client-side JavaScript.
@@ -142,7 +143,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 2. **Repository:** `git init`, `.gitignore`, create the GitHub repo under the personal account, first push.
 3. **Content:** write the bio and experience in English, then Ukrainian — business-owner-friendly copy for the home page, recruiter-friendly copy for the detailed experience page. In progress.
 4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`. Done, exported to `drafts/design/`.
-5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. Done except for the preview deploy.
+5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. Done.
 6. **Build:** implement the pages from the design in `drafts/design/`, then `legacy.css`. Mykola checks old browsers.
 7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.
 8. **Launch:** accessibility and performance review, Mykola's last look at the Ukrainian text, then connect the domain.
@@ -154,7 +155,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 - Use the approved texts from `drafts/bio-and-experience-home.md` (home page) and `drafts/experience-full-technical.md` (detailed technical experience page). The `drafts/` folder is ignored by git and exists only on Mykola's computer. It also holds the Stitch brief and the interview questions.
 - Build every page in both languages with plain styling. The design is applied in step 6, from `drafts/design/`.
 - Use the Modern Web Guidance skill for HTML, CSS and browser scripts.
-- Show the result locally first. Connecting Cloudflare needs Mykola to sign in.
+- Show the result locally first.
 
 ## 7. Open questions
 
@@ -182,3 +183,4 @@ None block the start.
 | 2026-12-30 | pnpm is the package manager. Skeleton built locally |
 | 2026-12-30 | Rebase only: no merge commits and no squashing, enforced on GitHub |
 | 2026-12-30 | Ukrainian texts and interface labels approved, with a last look before launch. Sezam4Mam comes third, after Enverus, on the home and experience pages |
+| 2026-12-30 | Cloudflare connected through Workers Builds, with public preview links and no Cloudflare Access |
