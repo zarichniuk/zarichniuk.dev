@@ -2,7 +2,7 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** redesigning site copy by audience (business-owner-friendly home page, recruiter-friendly detailed experience page). Next: approve updated texts, align the Stitch brief if needed, then design (step 4) and skeleton (step 5).
+**Status:** the design is finished and exported to `drafts/design/` (step 4). Next: skeleton (step 5), then build the pages from the design (step 6). The Ukrainian text in `drafts/` still needs Mykola's approval before it is published.
 
 _Last updated: 2026-12-30_
 
@@ -27,10 +27,10 @@ _Last updated: 2026-12-30_
 | Domain | `zarichniuk.dev`, bought through Cloudflare, DNS in the same account |
 | Repository | Public GitHub repo `zarichniuk.dev` under the personal account `zarichniuk`. CV PDF and drafts stay out of it |
 | Design | Mykola designs in Google Stitch from a written brief, based on real text in both languages |
-| Design handoff | `DESIGN.md` plus mobile and desktop screens for home, experience timeline, blog list and single post |
+| Design handoff | `DESIGN.md` plus mobile and desktop screens for home, experience timeline, blog list and single post. Exported to `drafts/design/`; start with its `README.md`. The exported HTML is a visual reference only, and where it differs from this plan, this plan wins |
 | Voice | First person, plain and friendly for the bio and blog; concise lists of duties (not "I"-centric) for work experience. The home page avoids engineering jargon so business owners can read it easily; the detailed experience page keeps technical scope and technology names (in English) for recruiters. Agents draft both languages, Mykola approves the Ukrainian line by line |
-| Photo | One portrait on the home page, supplied by Mykola |
-| Look | Calm and text-focused. Light and dark themes follow the system, with a manual 2-state switch stored in `sessionStorage` |
+| Photo | One portrait on the home page, supplied by Mykola: `drafts/design/uploads/image-c6f49a.png` |
+| Look | Calm and text-focused. The exported design uses the "Pine" colours and the Source Serif 4 typeface. Light and dark themes follow the system, with a manual 2-state switch stored in `sessionStorage` |
 | Styling | Own CSS on top of `normalize.css`. No Tailwind or similar |
 | Browsers | A modern site built with current web platform features, following the Modern Web Guidance skill, plus separate CSS and scripts for outdated browsers, including Internet Explorer 11 |
 | Old browser testing | Not automated. Mykola checks old browsers himself |
@@ -47,7 +47,8 @@ _Last updated: 2026-12-30_
 - Rules for all coding agents in `AGENTS.md`. `CLAUDE.md` imports it for Claude Code, and Antigravity reads it directly.
 - The `grill-me` and `grilling` skills in `.agents/skills/`, linked from `.claude/skills/` and pinned in `skills-lock.json`.
 - The Modern Web Guidance plugin, enabled for Claude Code in `.claude/settings.json` and installed in Antigravity.
-- No code, design or Ukrainian text yet.
+- The finished design, exported from Stitch to `drafts/design/`: `DESIGN.md`, HTML and light and dark screenshots of all eight screens, component samples and the portrait. It is ignored by git because it contains draft text, so it exists only on Mykola's computer.
+- No code yet.
 
 ## 3. Content
 
@@ -113,7 +114,7 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 - **Outdated browsers:** a tiny script in the page head checks for `@layer` support. Where it is missing, it loads `legacy.css` (`normalize.css` plus a simple light-theme layout) and, only if needed, `legacy.js`. Modern browsers never download these files. The HTML is the same for everyone, and images have a JPEG or PNG fallback.
 - **Without JavaScript:** all text, images, links, the visible two-row mobile header and the language switcher still work. The 2-state theme switch appears only where its script runs, storing manual overrides in `sessionStorage`.
 - **Bundle review:** a small script of our own fails CI when the built site contains code from a package that isn't on the approved list. The current list for the bundle is `normalize.css` only.
-- **Fonts:** self-hosted through Astro's built-in fonts API, no package. One self-hosted family (chosen visually in Stitch) for headings, body and UI, paired with the system monospace stack for code; must support Ukrainian Cyrillic, including ґ, є, і and ї.
+- **Fonts:** self-hosted through Astro's built-in fonts API, no package. One self-hosted family (Source Serif 4, from the Stitch design) for headings, body and UI, paired with the system monospace stack for code; must support Ukrainian Cyrillic, including ґ, є, і and ї.
 
 ### Confirmed packages
 
@@ -136,9 +137,9 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 1. **Discovery:** finish the grill-me interview and record the answers here.
 2. **Repository:** `git init`, `.gitignore`, create the GitHub repo under the personal account, first push.
 3. **Content:** write the bio and experience in English, then Ukrainian — business-owner-friendly copy for the home page, recruiter-friendly copy for the detailed experience page. In progress.
-4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`.
+4. **Design:** Stitch brief based on the real content, then screens (mobile and desktop) and `DESIGN.md`. Done, exported to `drafts/design/`.
 5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. This doesn't depend on the design and can run alongside steps 3 and 4.
-6. **Build:** implement the pages from the design, then `legacy.css`. Mykola checks old browsers.
+6. **Build:** implement the pages from the design in `drafts/design/`, then `legacy.css`. Mykola checks old browsers.
 7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.
 8. **Launch:** accessibility, performance and translation review, then connect the domain.
 
@@ -147,7 +148,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 - Work on a new branch, `skeleton`, and merge through a pull request.
 - Install only the packages listed in section 5. Anything else needs Mykola's confirmation first.
 - Use the approved texts from `drafts/bio-and-experience-home.md` (home page) and `drafts/experience-full-technical.md` (detailed technical experience page). The `drafts/` folder is ignored by git and exists only on Mykola's computer. It also holds the Stitch brief and the interview questions.
-- Build every page in both languages with plain styling. The design comes later from `DESIGN.md`.
+- Build every page in both languages with plain styling. The design is applied in step 6, from `drafts/design/`.
 - Use the Modern Web Guidance skill for HTML, CSS and browser scripts.
 - Show the result locally first. Connecting Cloudflare needs Mykola to sign in.
 
@@ -155,7 +156,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 
 None block the start.
 
-**Needed from Mykola, not blocking the start:** the portrait (a neutral placeholder is used until then), and `mykola@zarichniuk.dev` added to the GitHub account.
+**Needed from Mykola, not blocking the start:** approval of the Ukrainian text, and `mykola@zarichniuk.dev` added to the GitHub account.
 
 ## 8. Decision log
 
@@ -173,3 +174,4 @@ None block the start.
 | 2026-12-29 | Redesigned content strategy by audience: home page (bio and three latest assignments) targets business owners in plain, jargon-free language; the detailed experience timeline page targets recruiters with technical duties and stack. Work experience entries use concise lists of duties instead of "I"-centric phrasing |
 | 2026-12-30 | Added Sezam4Mam (concurrent side project, Nov 2024 – present) to experience and kept the home page to three entries (NorthGRC, Sezam4Mam, Enverus) so it stays concise; Blue Yonder remains on the detailed experience page |
 | 2026-12-30 | Settled footer copyright/license wording (EN & UK, build-time year) and kept root `LICENSE` as plain MIT with the code-vs-content scope note in `README.md` |
+| 2026-12-30 | Design phase finished. The Stitch export is saved in `drafts/design/`, with its differences from this plan listed in the `README.md` there |
