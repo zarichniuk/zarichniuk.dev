@@ -68,6 +68,40 @@ for (const { path, lang } of [...pages, ...notFound]) {
       });
     }
 
+    test('has at most 80 characters in a line', async ({ page }) => {
+      await page.goto(path);
+      const longLines = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const long: string[] = [];
+        for (const block of document.querySelectorAll('p, li, h1, h2, h3, figcaption')) {
+          const texts = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+          const range = document.createRange();
+          let line = '';
+          let end = 0;
+          const finishLine = () => {
+            if (line.trim().length > 80) long.push(line);
+            line = '';
+          };
+          for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+            for (const [index, character] of [...(node.textContent ?? '')].entries()) {
+              range.setStart(node, index);
+              range.setEnd(node, index + 1);
+              const box = range.getBoundingClientRect();
+              // Spaces that the browser doesn't draw have no width.
+              if (box.width === 0) continue;
+              // A new line starts to the left of where the last character ended.
+              if (box.left < end - 1) finishLine();
+              line += character;
+              end = box.right;
+            }
+          }
+          finishLine();
+        }
+        return long;
+      });
+      expect(longLines).toEqual([]);
+    });
+
     test('fits a 320 px screen', async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 });
       await page.goto(path);

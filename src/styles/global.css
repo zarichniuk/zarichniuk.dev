@@ -53,8 +53,9 @@
     --radius-sm: 0.25rem;
     --radius-md: 0.5rem;
 
+    /* Lines stay under 80 characters, for WCAG 1.4.8. Small text needs a narrower limit. */
     --column: 45rem;
-    --measure: 42.5rem;
+    --column-small-text: 40rem;
     --margin: 1.25rem;
     --target: 2.75rem;
 
@@ -88,7 +89,6 @@
   }
 
   :where(p, li) {
-    max-inline-size: var(--measure);
     text-wrap: pretty;
   }
 
@@ -167,11 +167,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xxl);
-    max-inline-size: var(--measure);
   }
 
   /* Dates, companies and other details in quiet text. */
   .meta {
+    max-inline-size: var(--column-small-text);
     color: var(--text-quiet);
     font-size: var(--text-label-md);
     line-height: 1.5;
