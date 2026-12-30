@@ -1,5 +1,4 @@
 ---
-// First, so that its @layer order comes before the styles of any component.
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
@@ -31,6 +30,10 @@ const preload = [{ subset: 'latin' }, ...(lang === 'uk' ? [{ subset: 'cyrillic' 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Astro may load the stylesheets in any order, so the layer order is set before them. */}
+    <style is:inline>
+      @layer normalize, base, components;
+    </style>
     <ThemeScript />
     <Font cssVariable="--font-serif" preload={preload} />
     <title>{title ? `${title} | ${siteName}` : siteName}</title>

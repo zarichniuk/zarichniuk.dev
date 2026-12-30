@@ -2,7 +2,7 @@
 
 Personal website of Mykola Zarichniuk: a short bio, professional experience and a small blog, in English and Ukrainian.
 
-**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Cloudflare is connected and deploys it. The first part of the design (step 6) is built: colours, typeface, header, footer and the theme switch. Next: the home page. Mykola approved the Ukrainian text and may still adjust it right before launch.
+**Status:** the skeleton (step 5) is on `main`: every page in both languages with plain styling, tests and CI. Cloudflare is connected and deploys it. From the design (step 6), the shared foundation and the home page are built. Next: the experience page. Mykola approved the Ukrainian text and may still adjust it right before launch.
 
 _Last updated: 2026-12-30_
 
@@ -30,7 +30,7 @@ _Last updated: 2026-12-30_
 | Design | Mykola designs in Google Stitch from a written brief, based on real text in both languages |
 | Design handoff | `DESIGN.md` plus mobile and desktop screens for home, experience timeline, blog list and single post. Exported to `drafts/design/`; start with its `README.md`. The exported HTML is a visual reference only, and where it differs from this plan, this plan wins |
 | Voice | First person, plain and friendly for the bio and blog; concise lists of duties (not "I"-centric) for work experience. The home page avoids engineering jargon so business owners can read it easily; the detailed experience page keeps technical scope and technology names (in English) for recruiters. Agents draft both languages, Mykola approves the Ukrainian line by line |
-| Photo | One portrait on the home page, supplied by Mykola: `drafts/design/uploads/image-c6f49a.png` |
+| Photo | One portrait on the home page, supplied by Mykola. The site uses `src/assets/portrait.jpg`, an 880×1100 crop without metadata. The full-size original stays in `drafts/design/uploads/image-c6f49a.png` |
 | Look | Calm and text-focused. The exported design uses the "Pine" colours and the Source Serif 4 typeface. Light and dark themes follow the system, with a manual 2-state switch stored in `sessionStorage` |
 | Styling | Own CSS on top of `normalize.css`. No Tailwind or similar |
 | Browsers | A modern site built with current web platform features, following the Modern Web Guidance skill, plus separate CSS and scripts for outdated browsers, including Internet Explorer 11 |
@@ -51,7 +51,8 @@ _Last updated: 2026-12-30_
 - The Modern Web Guidance plugin, enabled for Claude Code in `.claude/settings.json` and installed in Antigravity.
 - The finished design, exported from Stitch to `drafts/design/`: `DESIGN.md`, HTML and light and dark screenshots of all eight screens, component samples and the portrait. It is ignored by git because it contains draft text, so it exists only on Mykola's computer.
 - The Astro skeleton: all pages in both languages, content collections, the bundle review, Playwright and accessibility tests, and the GitHub Actions workflow.
-- The design foundation: colours and sizes as custom properties in `src/styles/global.css`, Source Serif 4, the header, the footer and the theme switch. Not included yet: the page layouts, the portrait, `legacy.css`, social preview images and `Person` structured data.
+- The design foundation: colours and sizes as custom properties in `src/styles/global.css`, Source Serif 4, the header, the footer and the theme switch.
+- The home page layout, with the portrait and the job and post entries, which the experience and blog pages share. Not included yet: the layouts of the other pages, the link from the bio to the first post, `legacy.css`, social preview images and `Person` structured data.
 
 ## 3. Content
 
@@ -104,6 +105,7 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 9. **[Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) is an official Chrome team skill** with guides on current web practices. By default it uses features that are widely available in browsers and adds fallbacks for newer ones. IE 11 is outside that scope, so the support for it is our own. The skill is a development tool, runs the latest version from npm when used, and adds nothing to the bundle.
 10. **The Content-Security-Policy blocks inline styles and scripts, except our own.** The theme script and Astro's font styles are inline. `scripts/inline-csp.mjs` adds the hash of each to `_headers` during the build, so new inline scripts need no extra work. Inline `style` attributes stay blocked, and Astro's code highlighting (Shiki) writes them, so code blocks need class-based colours before the first technical post. `legacy.js` and Cloudflare Web Analytics are separate files and each need their own `script-src` permission.
 11. **pnpm blocks install scripts and very new releases by default.** The scripts of `esbuild` and `workerd` stay blocked, since both work without them. pnpm chose Astro 7.5.4 because 7.5.5 was one day old.
+12. **Astro can load a page's stylesheets in any order**, and cascade layers take their priority from the order in which they first appear. `Base.astro` therefore sets the layer order inline, before every stylesheet, and a test checks it on each page.
 
 ## 5. Approach
 
@@ -147,7 +149,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
 5. **Skeleton:** Astro project, i18n routing, content schemas, CI, and a deploy to a preview URL. Done.
 6. **Build:** implement the pages from the design in `drafts/design/`, in parts:
    1. Foundation: colours, typeface, text sizes, header, footer, skip link and theme switch. Done.
-   2. Home page, with the portrait and the job and post entries.
+   2. Home page, with the portrait and the job and post entries. Done.
    3. Experience page.
    4. Blog list, blog post (italic, quotes, images, code colours) and 404 pages.
    5. `legacy.css` and `legacy.js`. Mykola checks old browsers.
@@ -191,3 +193,4 @@ None block the start.
 | 2026-12-30 | Ukrainian texts and interface labels approved, with a last look before launch. Sezam4Mam comes third, after Enverus, on the home and experience pages |
 | 2026-12-30 | Cloudflare connected through Workers Builds, with public preview links and no Cloudflare Access |
 | 2026-12-30 | Design build split into five parts (step 6). In the theme switch, choosing the theme the system already uses clears the choice, so the site follows the system again |
+| 2026-12-30 | The contact note on the home page has no box around it, following the "no cards" rule in `DESIGN.md` rather than the exported screen |
