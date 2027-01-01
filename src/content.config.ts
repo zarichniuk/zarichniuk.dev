@@ -14,6 +14,8 @@ const pages = defineCollection({
   schema: z.strictObject({
     title: z.string().optional(),
     tagline: z.string().optional(),
+    /** For search results. The home page uses its tagline. */
+    description: z.string().optional(),
   }),
 });
 

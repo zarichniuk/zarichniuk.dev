@@ -119,7 +119,7 @@ The CV gives only the outline: an applied mathematics degree, then freelancing w
 - **Icons:** Mykola's logo in `public/`: `favicon.svg` for modern browsers, light and dark, `favicon.ico` (16, 32 and 48 px) for old ones and `apple-touch-icon.png` for iPhones. Lines are thicker than in the original logo, to stay readable at 16 px. The `.ico` and `.png` were made once from the SVG with `sharp`, which Astro includes.
 - **Rendering:** fully static, with almost no client-side JavaScript.
 - **SEO:** `hreflang` links, sitemap, social preview images, `Person` structured data.
-- **Accessibility:** AAA shapes the design, so it goes into the Stitch brief: text contrast of at least 7:1 (4.5:1 for large text) in both themes, targets of at least 44×44 px, focus-visible skip link and thick focus outlines (≥3 px with offset), lines of up to 80 characters, reflow down to 320 px minimum width without horizontal page scroll, no decorative animations, and link text that makes sense on its own. Automated tests cover only part of AAA, so each page also gets a manual review.
+- **Accessibility:** AAA shapes the design, so it goes into the Stitch brief: text contrast of at least 7:1 (4.5:1 for large text) in both themes, targets of at least 44×44 px, focus-visible skip link and thick focus outlines (≥3 px with offset), lines of up to 80 characters, reflow down to 320 px minimum width without horizontal page scroll, also with text at 200%, no decorative animations, and link text that makes sense on its own. Automated tests cover only part of AAA, so each page also gets a manual review.
 - **Quality:** Lighthouse 95+, and a check that fails the build when a required translation is missing (posts are exempt).
 - **Modern CSS:** all of it, `normalize.css` included, sits in CSS cascade layers (`@layer`), with design tokens from `DESIGN.md` as custom properties and Astro scoped styles per component. Single centered reading column (~720–760 px max width, 320 px min width). Browsers without `@layer` skip it completely.
 - **Outdated browsers:** a tiny script in the page head checks for `light-dark()`, the newest CSS feature the design can't do without. Where it is missing, it loads `legacy.css` (`normalize.css` plus a simple light-theme layout). Browsers from about 2022 to 2024, such as Safari on iOS 15 and 16, know `@layer` but not everything inside it, so `legacy.css` first cancels the modern styles with `all: revert`. Half-supported modern styles therefore never break a page. Modern browsers never download the file. There is no `legacy.js`, because nothing needs it. The HTML is the same for everyone, and images have a JPEG or PNG fallback. Without JavaScript, browsers without `@layer` show the plain page.
@@ -157,7 +157,7 @@ Deliberately left out: Tailwind, React, MDX, the Cloudflare adapter and `@astroj
    4. Blog list, blog post (italic, quotes, images, code colours) and 404 pages. Done.
    5. `legacy.css`. Built, and Mykola checks old browsers.
 7. **First post:** interview Mykola for "How I learned programming" once the basic site works, then write it in Ukrainian and English.
-8. **Launch:** accessibility and performance review, and Mykola's last look at the Ukrainian text. The domain, the `www` redirect and HTTPS are done.
+8. **Launch:** Mykola's check with VoiceOver in Safari and last look at the Ukrainian text. The domain, the `www` redirect, HTTPS, and the accessibility and performance review are done. The blog pages need their own review once the first post exists, and the blog list a description for search results.
 
 ### Starting the skeleton
 
@@ -203,3 +203,4 @@ None block the start.
 | 2026-12-30 | The check for outdated browsers looks for `light-dark()` instead of `@layer`, so browsers that know only part of the modern CSS get `legacy.css` too. `legacy.js` is dropped, because nothing needs it. The column in `legacy.css` is narrower (672 px), since Georgia fits more characters in a line |
 | 2026-12-30 | The domain is connected before the first post is written. The blog stays hidden until then |
 | 2027-01-01 | No analytics. This replaces the earlier choice of Cloudflare Web Analytics, whose script the Content-Security-Policy blocked anyway |
+| 2027-01-01 | Accessibility and performance review done in Chrome. The contact box gets a heading, "Contact" and "Контакти", and text follows the phone's own size setting where browsers support it. Lighthouse calls `robots.txt` invalid only because the Content-Security-Policy stops it from reading the file, so the policy stays as it is |

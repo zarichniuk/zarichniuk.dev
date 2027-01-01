@@ -35,7 +35,9 @@ const blog = getRelativeLocaleUrl(lang, 'blog/');
 >
   <article>
     <a class="action back" href={blog}>
-      ← {t.backToBlog}
+      <span>
+        <span aria-hidden="true">←</span> {t.backToBlog}
+      </span>
     </a>
     <h1>{title}</h1>
     <p class="meta">
@@ -52,7 +54,9 @@ const blog = getRelativeLocaleUrl(lang, 'blog/');
     </div>
     <p class="end">
       <a class="action" href={blog}>
-        ← {t.backToBlog}
+        <span>
+          <span aria-hidden="true">←</span> {t.backToBlog}
+        </span>
       </a>
     </p>
   </article>

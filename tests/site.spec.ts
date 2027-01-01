@@ -102,14 +102,19 @@ for (const { path, lang } of [...pages, ...notFound]) {
       expect(longLines).toEqual([]);
     });
 
-    test('fits a 320 px screen', async ({ page }) => {
-      await page.setViewportSize({ width: 320, height: 640 });
-      await page.goto(path);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(overflow).toBe(0);
-    });
+    for (const textSize of ['100%', '200%']) {
+      test(`fits a 320 px screen with ${textSize} text`, async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 640 });
+        await page.goto(path);
+        const overflow = await page.evaluate(async (size) => {
+          // The same as a larger text size in the settings of the browser or the phone.
+          document.documentElement.style.fontSize = size;
+          await document.fonts.ready;
+          return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        }, textSize);
+        expect(overflow).toBe(0);
+      });
+    }
   });
 }
 
@@ -135,6 +140,24 @@ for (const [en, uk] of pairs) {
     await expect(page).toHaveURL(uk);
     await page.getByRole('link', { name: 'English' }).click();
     await expect(page).toHaveURL(en);
+  });
+}
+
+for (const { path } of pages.filter((page) => !page.path.endsWith('/blog/'))) {
+  test(`${path} has a description for search results`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /\S/);
+  });
+}
+
+for (const { path, contact, experience } of [
+  { path: '/', contact: 'Contact', experience: 'Full technical experience' },
+  { path: '/uk/', contact: 'Контакти', experience: 'Детальний технічний досвід' },
+]) {
+  test(`${path} has a contact heading and a link name without an arrow`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 2, name: contact })).toBeVisible();
+    await expect(page.getByRole('link', { name: experience, exact: true })).toBeVisible();
   });
 }
 

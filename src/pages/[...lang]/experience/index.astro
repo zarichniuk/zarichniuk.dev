@@ -22,7 +22,7 @@ const jobs = await getJobs(lang);
 const title = page.data.title ?? t.experience;
 ---
 
-<Base lang={lang} title={title} path="experience/">
+<Base lang={lang} title={title} description={page.data.description} path="experience/">
   <h1>{title}</h1>
   <Intro />
   <div class="entries">
