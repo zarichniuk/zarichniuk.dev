@@ -225,6 +225,10 @@ section h2 {
   background: #f0f0ea;
 }
 
+.contact h2 {
+  margin-bottom: 1rem;
+}
+
 .contact p {
   margin: 0;
   font-size: 1.25rem;

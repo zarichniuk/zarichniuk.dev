@@ -81,7 +81,8 @@
     font-family: var(--font-serif);
     font-size: var(--text-body-md);
     line-height: 1.6;
-    overflow-wrap: break-word;
+    /* Unlike `break-word`, this also lets lists and links get narrower than a long word. */
+    overflow-wrap: anywhere;
 
     @media (width >= 48rem) {
       padding-block: var(--space-xl);

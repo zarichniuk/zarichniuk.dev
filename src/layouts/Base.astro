@@ -32,6 +32,8 @@ const preload = subsets.map((subset) => ({ subset, style: 'normal' }));
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Text follows the size set on the phone, where supported. This needs text sizes in rem. */}
+    <meta name="text-scale" content="scale" />
     {/* Astro may load the stylesheets in any order, so the layer order is set before them. */}
     <style is:inline>
       @layer normalize, base, components;

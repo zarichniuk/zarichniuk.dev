@@ -54,7 +54,9 @@ const posts = (await getPosts(lang)).slice(0, 3);
     </div>
     <p class="more">
       <a class="action" href={getRelativeLocaleUrl(lang, 'experience/')}>
-        {t.fullExperience} →
+        <span>
+          {t.fullExperience} <span aria-hidden="true">→</span>
+        </span>
       </a>
     </p>
   </section>
@@ -65,13 +67,16 @@ const posts = (await getPosts(lang)).slice(0, 3);
       <PostList lang={lang} posts={posts} heading="h3" />
       <p class="more">
         <a class="action" href={getRelativeLocaleUrl(lang, 'blog/')}>
-          {t.allPosts} →
+          <span>
+            {t.allPosts} <span aria-hidden="true">→</span>
+          </span>
         </a>
       </p>
     </section>
   )}
 
   <section class="contact">
+    <h2>{t.contact}</h2>
     <Contact />
   </section>
 </Base>
@@ -142,6 +147,10 @@ const posts = (await getPosts(lang)).slice(0, 3);
       @media (width >= 48rem) {
         padding: var(--space-lg);
       }
+    }
+
+    .contact h2 {
+      margin-block-end: var(--space-sm);
     }
 
     .contact > :global(p) {
